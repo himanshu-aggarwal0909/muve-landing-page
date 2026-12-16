@@ -1,6 +1,7 @@
 (() => {
   const namespace = '/store/sensor';
-  const hostedPreview = location.protocol === 'https:' && location.hostname.endsWith('.vercel.app');
+  const vercelPreviewHost = ['.vercel.app', '.tmp.now'].some((suffix) => location.hostname.endsWith(suffix));
+  const hostedPreview = location.protocol === 'https:' && vercelPreviewHost;
   const loopbackPreview = ['localhost', '127.0.0.1'].includes(location.hostname);
   const previewHost = hostedPreview || loopbackPreview;
   const realFetch = window.fetch.bind(window);
