@@ -1,0 +1,93 @@
+.cart-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.cart-nav [data-cart-count]:not([hidden]) {
+  display: inline-grid;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  padding-inline: .2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #edeaf0;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sensor-buy {
+  display: grid;
+  justify-items: center;
+  gap: .65rem;
+  margin-top: 1rem;
+}
+
+.sensor-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: .32rem .7rem;
+}
+
+.sensor-price strong {
+  font-size: 1.26rem;
+  font-weight: 600;
+}
+
+.sensor-price span {
+  color: var(--muted, #525252);
+  font-size: .86rem;
+}
+
+.sensor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.sensor-actions .cta { margin: 0; }
+
+.sensor-add {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sensor-mount-link {
+  font-size: .92rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.sensor-cart-feedback {
+  color: var(--muted, #525252);
+  font-size: .9rem;
+}
+
+@media (max-width: 26rem) {
+  .header-inner:has(.cart-nav:not([hidden])) { gap: .35rem; }
+  .header-inner:has(.cart-nav:not([hidden])) .brand img { width: 4.65rem; }
+  .header-inner:has(.cart-nav:not([hidden])) nav { gap: .48rem; }
+  .header-inner:has(.cart-nav:not([hidden])) nav a { font-size: .77rem; }
+}
+
+[data-commerce-feature][hidden] { display: none; }
+
+.sensor-stock {
+  color: #674830;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+.sensor-stock[data-in-stock="true"] { color: #2d6451; }
+
+.sensor-add:disabled {
+  background: #eee;
+  border-color: #d9d9d9;
+  color: #676767;
+  cursor: not-allowed;
+}
