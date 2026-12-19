@@ -1,0 +1,226 @@
+/* The product and its description share one stage. All three slides reserve
+   their space so a long description never moves the controls during a swipe. */
+#products {
+  overflow-x: clip;
+  background-color: #f6f5f2;
+  color: #151513;
+}
+.lineup {
+  width: min(90vw, 118rem);
+  margin: auto;
+  container-type: inline-size;
+}
+.product-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative;
+  padding-top: clamp(1rem, 2.2cqw, 3rem);
+  border-bottom: 1px solid #15151330;
+}
+.product-tabs::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -1px 0;
+  height: 2px;
+  width: calc(100% / 3);
+  background: currentColor;
+  transform: translateX(calc(var(--active, 0) * 100%));
+}
+.product-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .92em;
+  min-height: clamp(5.5rem, 8.65cqw, 10rem);
+  color: #61615d;
+  font-size: clamp(.99rem, 1.45cqw, 1.7rem);
+  letter-spacing: -.028em;
+  line-height: 1.2;
+  text-align: left;
+}
+.product-tabs button[aria-selected=true] { color: #151513; font-weight: 600; }
+.product-tabs svg {
+  flex: none;
+  width: 2.28em;
+  height: 2.28em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.product-tabs small {
+  display: block;
+  margin-top: .27em;
+  font-size: max(.75rem, .75em);
+  font-weight: 400;
+  color: #6a6964;
+  letter-spacing: -.012em;
+}
+.product-view {
+  position: relative;
+  display: grid;
+  --control: clamp(2.875rem, 4.05cqw, 4.25rem);
+  --art-height: clamp(18rem, 31cqw, 35rem);
+  padding-block: clamp(3.5rem, 7cqw, 8rem) clamp(4.5rem, 8.25cqw, 10rem);
+  touch-action: pan-y pinch-zoom;
+}
+.product-view:active .product-art { cursor: grabbing; }
+.product-slide {
+  grid-area: 1/1;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 40% 40%;
+  column-gap: 7.5%;
+  justify-content: center;
+}
+.product-slide[inert] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.product-art {
+  cursor: grab;
+  position: relative;
+  height: var(--art-height);
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+.product-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(1rem, 1.7cqw, 2rem);
+  object-fit: cover;
+}
+#gym-tracking-panel img { object-position: 48% 52%; filter: saturate(.58); }
+#sensor-panel img {
+  width: 87%;
+  height: 88%;
+  border-radius: 0;
+  object-fit: contain;
+  filter: drop-shadow(.72cqw 1.5cqw 1.25cqw #31251731);
+}
+.product-copy { padding-inline: .75cqw 1cqw; }
+.product-copy h2 {
+  margin: 0;
+  font-size: 5.6cqw;
+  line-height: 1.015;
+  font-weight: 400;
+  letter-spacing: -.061em;
+}
+.product-copy p {
+  margin: 1.35em 0 1.45em;
+  color: #53534f;
+  font-size: clamp(1rem, 1.59cqw, 1.7rem);
+  line-height: 1.45;
+  letter-spacing: -.02em;
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+.product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  padding: .3em 0;
+  min-height: 44px;
+  border-bottom: 1px solid;
+  font-size: clamp(.95rem, 1.36cqw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -.018em;
+}
+.product-link svg { width: 1.25em; height: 1.25em; }
+.product-view > button {
+  position: absolute;
+  width: var(--control);
+  height: var(--control);
+  border: 1px solid #17171552;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-self: center;
+}
+.product-view > button svg { width: 46%; height: 46%; }
+.product-view [data-prev] { left: 0; }
+.product-view [data-next] { right: 0; }
+.product-view [aria-disabled=true] { opacity: .32; cursor: default; }
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (hover:hover) {
+  .product-tabs button:hover { color: #151513; }
+  .product-view button[aria-disabled=false]:hover { background-color: #151513; color: white; }
+  .product-link:hover svg { transform: translateX(.2em); }
+}
+@media (max-width: 65rem) {
+  .product-tabs button { gap: .66em; }
+  .product-tabs svg { width: 2em; height: 2em; }
+  .product-slide { grid-template-columns: 39% 40%; column-gap: 6%; }
+  .product-copy { padding-inline: 0; }
+}
+@media (max-width: 51rem), (max-aspect-ratio: 4/5) {
+  .lineup { max-width: 46rem; }
+  .product-tabs { padding-top: 0; }
+  .product-tabs button {
+    flex-direction: column;
+    gap: .55em;
+    justify-content: flex-start;
+    padding: clamp(1.3rem, 5.4cqw, 2.2rem) 0 clamp(.92rem, 4.2cqw, 1.8rem);
+    text-align: center;
+    font-size: clamp(.8rem, 3.95cqw, 1.17rem);
+  }
+  .product-tabs svg { width: 2.3em; height: 2.3em; }
+  .product-tabs small { font-size: max(.67rem, .78em); }
+  .tab-long { display: none; }
+  .product-view {
+    --top: clamp(2rem, 9cqw, 3.4rem);
+    --art-height: min(57cqw, 22rem);
+    --control: clamp(2.75rem, 8cqw, 3.2rem);
+    padding-block: var(--top) clamp(3.8rem, 14cqw, 6rem);
+  }
+  .product-slide {
+    grid-template-columns: 100%;
+    grid-template-rows: var(--art-height) 1fr;
+    row-gap: clamp(2rem, 9cqw, 3.9rem);
+    align-items: start;
+    justify-items: center;
+  }
+  .product-art {
+    width: min(calc(100% - var(--control) * 2 - 1rem), 29rem);
+  }
+  #sensor-panel img {
+    width: 96%;
+    height: 96%;
+    filter: drop-shadow(1.5cqw 3.5cqw 2.55cqw #3125172d);
+  }
+  .product-copy { text-align: center; }
+  .product-copy h2 { font-size: clamp(2.3rem, 11.1cqw, 3.8rem); }
+  .product-copy p {
+    font-size: clamp(1rem, 4.68cqw, 1.23rem);
+    margin: 1.13em auto .9em;
+    max-width: min(96%, 35ch);
+    text-wrap: balance;
+  }
+  .product-link { font-size: clamp(.95rem, 4.1cqw, 1.1rem); }
+  .product-view > button { top: calc(var(--top) + (var(--art-height) - var(--control)) / 2); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .product-tabs::after { transition: transform .44s cubic-bezier(.22,.7,.2,1); }
+  .product-tabs button, .product-view > button, .product-link svg {
+    transition: color .2s, background-color .2s, transform .2s, opacity .2s;
+  }
+  .product-art, .product-copy {
+    transition: transform .54s cubic-bezier(.22,.7,.2,1), opacity .34s;
+  }
+  .product-copy { transition-delay: .06s; }
+  .product-slide[inert] > * {
+    transform: translateX(calc(var(--direction, 1) * 2.4rem));
+    opacity: 0;
+    transition: none;
+  }
+}

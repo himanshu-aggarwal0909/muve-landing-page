@@ -1,19 +1,11 @@
 import type React from "react"
-// ... existing code ...
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
-
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  // <CHANGE> Updated metadata for MUVE landing page
-  title: "MUVE by One Health Balance - Smart Strength Training AI",
+  title: "MUVE | Smart Strength Training, Connected",
   description:
-    "Experience personalized strength training with real-time form analysis, AI coaching, and biometric tracking. Join 50K+ athletes trusting MUVE.",
-  generator: "v0.app",
+    "Smart equipment that tracks every lift, rep, and set. Explore MUVE’s Smart Workout Sensor, Smart Dumbbells and Smart Gym Tracking.",
+  alternates: { canonical: "https://muve.onehealthbalance.com/" },
   icons: {
     icon: [
       {
@@ -40,10 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`font-sans antialiased`}>
-        {children}
-        <Analytics />
-      </body>
+      <body id="top">{children}</body>
     </html>
   )
 }
