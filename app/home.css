@@ -319,28 +319,3 @@ main:focus { outline:none; }
   .app-gallery figure { scroll-snap-align: start; }
   .app-gallery figcaption { font-size: 1.15rem; }
 }
-
-.home-footer {
-  overflow:hidden;
-  margin-inline:var(--gutter);
-  border-top:1px solid #19191021;
-}
-.footer-top, .footer-top nav {
-  display:flex;
-  align-items:center;
-  gap:clamp(.8rem, 3vw, 3.25rem);
-  flex-wrap:wrap;
-}
-.footer-top {
-  justify-content:space-between;
-  padding-block:clamp(.75rem, 1.8vw, 2.7rem);
-  font-size:clamp(.83rem, 1.14vw, 1.24rem);
-}
-.footer-top a { padding-block:.8rem; }
-.footer-top a:hover { text-decoration:underline; text-underline-offset:.22em; }
-.footer-mark { width:112%; margin-inline:-6%; }
-@media (max-width:23rem) {
-  .footer-top { gap:.25rem; }
-  .footer-top nav { gap:.8rem; }
-  .footer-top a { font-size:.78rem; }
-}

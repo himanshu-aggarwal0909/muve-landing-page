@@ -565,61 +565,6 @@ h1 {
   white-space: nowrap;
 }
 
-.site-footer {
-  background: linear-gradient(to bottom, var(--paper), #f3f4f7);
-}
-
-.footer-layout {
-  display: grid;
-  gap: clamp(1.65rem, 3.9vw, 3.5rem);
-  padding-block: clamp(1rem, 2.8vw, 2.6rem) clamp(2.5rem, 5.6vw, 5rem);
-}
-
-.footer-top,
-.footer-top nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: clamp(.9rem, 2.8vw, 2.5rem);
-}
-
-.footer-top {
-  justify-content: space-between;
-  padding-bottom: .48rem;
-  border-bottom: 1px solid #e3e5e9;
-}
-
-.footer-top a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--muted);
-  font-size: clamp(.86rem, 1.15vw, .94rem);
-}
-
-.footer-top a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: .26em;
-}
-
-.footer-top .footer-back-to-top {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.footer-wordmark {
-  display: block;
-  width: min(100%, 62rem);
-  aspect-ratio: 412 / 53;
-  overflow: hidden;
-}
-
-.footer-wordmark img {
-  width: 100%;
-  max-width: none;
-}
-
 @media (max-width: 64rem) {
   .app-rail {
     overflow-x: auto;

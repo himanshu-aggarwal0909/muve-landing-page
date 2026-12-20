@@ -85,6 +85,7 @@ export default function Home() {
   return (
     <>
       <link rel="stylesheet" href="/launch/access.css" />
+      <link rel="stylesheet" href="/launch/footer.css" />
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
       <main id="main" tabIndex={-1}>
@@ -92,7 +93,7 @@ export default function Home() {
         <ProductCarousel />
         <AppGallery />
       </main>
-      <footer className="home-footer">
+      <footer className="muve-footer">
         <div className="footer-top">
           <nav aria-label="Footer navigation">
             <a href="#products">Products</a>
