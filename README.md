@@ -12,6 +12,20 @@ Any changes you make to your deployed app will be automatically pushed to this r
 
 ## Deployment
 
+### MUVE Smart Workout Sensor waitlist
+
+The homepage and sensor page share `public/launch/access.js`. Keep `live` false and `checkoutUrl` empty until purchases launch. The separate `joinWaitlist` flag controls the signup buttons.
+
+GitHub Pages publishes the website from `main`. The [Netlify Forms project](https://app.netlify.com/projects/muve-waitlist-ohb/forms) receives signups for `muve-waitlist`. The private checkout and staging API are separate.
+
+If the form fields, confirmation page or public origin change, update the matching form in `netlify-waitlist/` and the public script together. Deploy the form definition first with form detection enabled.
+
+```sh
+netlify deploy --site muve-waitlist-ohb --dir netlify-waitlist --prod --no-build
+```
+
+Check that the form appears in Netlify. After publishing the website, submit a test address from the public domain and confirm it appears in verified submissions. Only `https://muve.onehealthbalance.com` gets inline confirmation. Other origins use the Netlify confirmation page and still send real signups.
+
 ### Option 1: GitHub Pages (Free Static Hosting)
 
 Your project is configured for GitHub Pages deployment. Follow these steps:

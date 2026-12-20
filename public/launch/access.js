@@ -4,7 +4,8 @@
   const live = false
   const joinWaitlist = true
   const checkoutUrl = ""
-  const inbox = "admin@onehealthbalance.com"
+  // The public site is static. Netlify processes the matching form in netlify-waitlist/.
+  const formUrl = "https://muve-waitlist-ohb.netlify.app/thanks/"
 
   function createWaitlist() {
     const dialog = document.createElement("dialog")
@@ -18,15 +19,65 @@
         </svg>
       </button>
       <img src="/launch/assets/muve_wordmark.png" width="412" height="80" alt="MUVE">
-      <h2 id="waitlist-title">Join the waitlist</h2>
-      <p id="waitlist-details">Send us a quick email and we’ll let you know when the Smart Workout Sensor is available.</p>
-      <a class="launch-button" autofocus>Open email app</a>
-      <p class="fallback">Or email <a></a></p>`
-    const subject = "MUVE Smart Workout Sensor waitlist"
-    const body = "Please add me to the MUVE Smart Workout Sensor waitlist and email me when it launches."
-    const mail = "mailto:" + inbox + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body)
-    dialog.querySelector(".fallback a").textContent = inbox
-    dialog.querySelectorAll("a").forEach(link => { link.href = mail })
+      <h2 id="waitlist-title" aria-live="polite">Join the waitlist</h2>
+      <p id="waitlist-details">We’ll email you when the Smart Workout Sensor launches.</p>
+      <form name="muve-waitlist" method="post" action="${formUrl}">
+        <input type="hidden" name="form-name" value="muve-waitlist">
+        <label hidden>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+        <label for="waitlist-email">Email address</label>
+        <input id="waitlist-email" type="email" name="email" placeholder="you@example.com"
+          autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required autofocus>
+        <p class="waitlist-error" role="alert"></p>
+        <button class="launch-button" type="submit">Join the waitlist</button>
+      </form>
+      <button class="launch-button waitlist-done" type="button" hidden>Done</button>`
+
+    const form = dialog.querySelector("form")
+    const email = form.elements.namedItem("email")
+    const submit = form.querySelector("button")
+    const error = form.querySelector(".waitlist-error")
+    const done = dialog.querySelector(".waitlist-done")
+    form.addEventListener("submit", async event => {
+      // Only the public origin can read Netlify's response. Elsewhere, use the native confirmation page.
+      if (location.origin !== "https://muve.onehealthbalance.com") return
+      event.preventDefault()
+      if (submit.disabled) return
+      submit.disabled = true
+      email.readOnly = true
+      submit.textContent = "Joining…"
+      error.textContent = ""
+      const controller = new AbortController()
+      const timeout = setTimeout(() => controller.abort(), 15000)
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new URLSearchParams(new FormData(form)),
+          credentials: "omit",
+          redirect: "error",
+          signal: controller.signal,
+        })
+        if (!response.ok) throw new Error("Signup failed")
+        form.reset()
+        form.hidden = true
+        dialog.querySelector("h2").textContent = "You’re on the waitlist"
+        done.hidden = false
+        if (dialog.open) done.focus()
+      } catch {
+        error.textContent = "We couldn’t confirm your signup. Please try again."
+        email.readOnly = false
+        submit.disabled = false
+        submit.textContent = "Join the waitlist"
+      } finally {
+        clearTimeout(timeout)
+      }
+    })
+    done.addEventListener("click", () => dialog.close())
+    dialog.addEventListener("close", () => {
+      if (!submit.disabled) {
+        form.reset()
+        error.textContent = ""
+      }
+    })
     dialog.querySelector(".close-waitlist").addEventListener("click", () => dialog.close())
     dialog.addEventListener("click", event => {
       if (event.target !== dialog) return
@@ -54,6 +105,10 @@
       button.textContent = "Join the waitlist"
       button.setAttribute("aria-haspopup", "dialog")
       button.addEventListener("click", () => {
+        if (dialog?.querySelector("form").hidden) {
+          dialog.remove()
+          dialog = null
+        }
         dialog ??= createWaitlist()
         dialog.showModal()
       })
