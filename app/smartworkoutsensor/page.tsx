@@ -1,4 +1,4 @@
-import AppHeading from "../app-heading"
+import AppGallery from "../app-gallery"
 import type { Metadata, Viewport } from "next"
 import Script from "next/script"
 import { Header } from "../products"
@@ -105,61 +105,7 @@ export default function SmartWorkoutSensor() {
           </div>
         </section>
 
-        <section className="app-showcase" id="muve-app" aria-labelledby="app-title">
-          <div className="shell app-intro">
-            <AppHeading />
-            <p>From planning your next set to seeing how far you’ve come.</p>
-          </div>
-          <div className="app-rail" tabIndex={0} role="region" aria-label="MUVE app screenshots">
-            <div className="shell app-features">
-              <figure className="app-feature">
-                <figcaption>
-                  <h3>Home</h3>
-                  <p>See your workout progress at a glance.</p>
-                </figcaption>
-                <div className="app-phone">
-                  <img className="app-screen" src="/launch/assets/muve-home.webp" width="780" height="1688" alt="MUVE Home showing 5 of 10 sets complete and half of the planned time under tension." loading="lazy" decoding="async" />
-                </div>
-              </figure>
-              <figure className="app-feature">
-                <figcaption>
-                  <h3>Live workout tracking</h3>
-                  <p>Follow your current set, reps and weight as you train.</p>
-                </figcaption>
-                <div className="app-phone">
-                  <img className="app-screen" src="/launch/assets/muve-live-tracking.webp" width="780" height="1688" alt="Current MUVE live set screen, showing lat pulldown reps, logged weight and lifting speed." loading="lazy" decoding="async" />
-                </div>
-              </figure>
-              <figure className="app-feature">
-                <figcaption>
-                  <h3>Personalized workouts</h3>
-                  <p>See your upcoming workouts and planned training days.</p>
-                </figcaption>
-                <div className="app-phone">
-                  <img className="app-screen" src="/launch/assets/muve-personalized-workouts.webp" width="780" height="1688" alt="Current MUVE weekly plan with Upper Push, Upper Pull, Legs and rest days." loading="lazy" decoding="async" />
-                </div>
-              </figure>
-              <figure className="app-feature">
-                <figcaption>
-                  <h3>Workout reports</h3>
-                  <p>Review your sets, logged weights, and recorded lifting speeds.</p>
-                </figcaption>
-                <div className="app-phone">
-                  <img className="app-screen" src="/launch/assets/muve-workout-report.webp" width="780" height="1688" alt="Current MUVE Workout Report with a saved chest press set and rep speeds." loading="lazy" decoding="async" />
-                </div>
-              </figure>
-              <figure className="app-feature">
-                <figcaption>
-                  <h3>Progress trends</h3>
-                  <p>Follow your weekly consistency, training volume, and muscle balance.</p>
-                </figcaption>
-                <div className="app-phone">
-                  <img className="app-screen" src="/launch/assets/muve-progress-trends.webp" width="900" height="1951" alt="Current MUVE Trends dashboard with a weekly summary, consistency heatmap and muscle balance." loading="lazy" decoding="async" />
-                </div>
-              </figure>
-            </div>
-          </div>
-        </section>
+        <AppGallery />
 
         <section className="callout" id="sensor-callout" aria-labelledby="callout-title">
           <div className="shell">

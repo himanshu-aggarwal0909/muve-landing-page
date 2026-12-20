@@ -6,7 +6,6 @@
   font-synthesis:none;
   background:#fff;
   color:#151513;
-  --gutter: 5vw;
 }
 * { box-sizing:border-box; }
 body,h1,h2,p,figure { margin:0; }
@@ -204,11 +203,8 @@ h1 { font-size:6.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
 }
 .skip-link:focus { transform:none; }
 main:focus { outline:none; }
-.walkthrough {
-  text-align: center;
-  padding-block: clamp(2.5rem, 6.5svh, 5rem);
-}
-.walkthrough h2, #lineup-title {
+
+#lineup-title {
   color: #171715;
   font-weight: 400;
   letter-spacing: -.056em;
@@ -216,52 +212,6 @@ main:focus { outline:none; }
   line-height: 1.04;
   text-align: center;
 }
-.walkthrough h2 {
-  margin-bottom: clamp(2.75rem, 6.5svh, 4.25rem);
-}
-.app-gallery {
-  display: grid;
-  align-items: end;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1.4rem, 3.1vw, 3.5rem);
-  margin-inline: auto;
-  width: min(calc(100% - 2 * var(--gutter)), 82rem, max(55rem, 136svh));
-}
-.app-gallery:focus-visible { outline-offset: .8rem; }
-.app-device {
-  aspect-ratio: 780 / 1688;
-  overflow: hidden;
-  border-radius: 12% / 5.55%;
-  box-shadow: 0 0 0 4px #121212, 0 0 0 5px #999893, 0 0 0 6px #333,
-    0 17px 25px -8px #28201933, 0 4px 10px #20181222;
-  background: #212831;
-}
-.app-device img { width: 100%; height: 100%; object-fit: cover; }
-.app-gallery figcaption {
-  margin-bottom: clamp(1.25rem, 2.75svh, 1.75rem);
-  font-size: clamp(.9rem, min(1.65vw, 2.6svh), 1.35rem);
-  font-weight: 500;
-  letter-spacing: -.03em;
-  line-height: 1.25;
-  text-wrap: balance;
-}
 @media (max-width: 48rem) {
-  .walkthrough { padding-block: 3.25rem 2rem; }
-  .walkthrough h2, #lineup-title { font-size: clamp(2rem, 10.7vw, 3.5rem); }
-  .walkthrough h2 { margin-bottom: 1.5rem; }
-  .app-gallery {
-    width: 100%;
-    grid-template-columns: none;
-    grid-auto-columns: min(69vw, max(13.5rem, 30svh), 18rem);
-    grid-auto-flow: column;
-    gap: 2rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: .75rem var(--gutter) 2.5rem;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
-  }
-  .app-gallery:focus-visible { outline-offset: -3px; }
-  .app-gallery figure { scroll-snap-align: start; }
-  .app-gallery figcaption { font-size: 1.15rem; }
+  #lineup-title { font-size: clamp(2rem, 10.7vw, 3.5rem); }
 }
