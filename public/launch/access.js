@@ -5,7 +5,8 @@
   const joinWaitlist = true
   const checkoutUrl = ""
   // The public site is static. Netlify processes the matching form in netlify-waitlist/.
-  const formUrl = "https://muve-waitlist-ohb.netlify.app/thanks/"
+  const proxy = document.body.dataset.waitlistProxy
+  const formUrl = proxy || "https://muve-waitlist-ohb.netlify.app/thanks/"
 
   function createWaitlist() {
     const dialog = document.createElement("dialog")
@@ -38,8 +39,8 @@
     const error = form.querySelector(".waitlist-error")
     const done = dialog.querySelector(".waitlist-done")
     form.addEventListener("submit", async event => {
-      // Only the public origin can read Netlify's response. Elsewhere, use the native confirmation page.
-      if (location.origin !== "https://muve.onehealthbalance.com") return
+      // The Netlify proxy is same-origin. The Pages fallback has CORS on the public domain only.
+      if (!proxy && location.origin !== "https://muve.onehealthbalance.com") return
       event.preventDefault()
       if (submit.disabled) return
       submit.disabled = true
