@@ -35,7 +35,8 @@ img { width:100%; height:auto; }
 .browse[aria-expanded="true"] path:first-child { transform:rotate(45deg) translateY(3.5px); }
 .browse[aria-expanded="true"] path:last-child { transform:rotate(-45deg) translateY(-3.5px); }
 .brand { width:clamp(6.55rem,9vw,11rem); }
-.app-link { justify-self:end; }
+.top-actions { justify-self:end; }
+.nav .entry.app-entry { display:none; }
 #product-panel {
   position:absolute;
   inset:calc(100% - 4px) auto auto 0;
@@ -62,7 +63,7 @@ img { width:100%; height:auto; }
   padding-block:clamp(2rem, 3.4svh, 4rem) clamp(2rem, 4.6svh, 5rem);
 }
 .hero-copy { padding-left:.45cqw; }
-h1 { font-size:6.75cqw; line-height:1; font-weight:400; letter-spacing:-.063em; }
+h1 { font-size:7.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em; }
 .headline-line { display:block; width:max-content; }
 .hero-copy p {
   font-size:clamp(1.02rem,1.78cqw,1.85rem);
@@ -70,7 +71,8 @@ h1 { font-size:6.75cqw; line-height:1; font-weight:400; letter-spacing:-.063em; 
   letter-spacing:-.024em;
   margin:1.4em 0 1.72em;
   color:#525350;
-  width:fit-content;
+  max-width:min(34ch, 94%);
+  text-wrap:balance;
 }
 .action {
   background:#151513;
@@ -184,12 +186,12 @@ h1 { font-size:6.75cqw; line-height:1; font-weight:400; letter-spacing:-.063em; 
 @media (min-width: 48rem) and (max-aspect-ratio: 5/4) {
   .hero { grid-template-columns: 43% 57%; }
   .collage { width: 100%; }
-  h1 { font-size:6.35cqw; }
+  h1 { font-size:7.4cqw; }
 }
 @media (max-width:47.99rem), (max-aspect-ratio: 1/1) {
   .hero { grid-template-columns: 1fr; align-content:center; justify-items:center; padding-block:4svh; row-gap:4.3svh; }
   .hero-copy { display:flex; flex-direction:column; align-items:center; text-align:center; padding:0; }
-  h1 { font-size:min(10.9cqw,7.1svh); line-height:1.03; letter-spacing:-.057em; }
+  h1 { font-size:min(14cqw,7.55svh); line-height:1; letter-spacing:-.057em; }
   .headline-line { display:inline; }
   .headline-line:first-child { display:block; margin-inline:auto; }
   .hero-copy p { font-size:clamp(1rem,4.7cqw,1.4rem); margin:1.1em 0 1.3em; }
@@ -201,6 +203,10 @@ h1 { font-size:6.75cqw; line-height:1; font-weight:400; letter-spacing:-.063em; 
   .nav { font-size:clamp(.85rem,3.5vw,1rem); }
   .brand { width:clamp(5rem,22vw,6.3rem); }
   .nav a, .browse { gap:.44em; }
+  .nav .app-link, .browse span { display:none; }
+  .nav .entry.app-entry { display:flex; }
+  .browse { min-width:44px; }
+  .browse svg { width:1.65em; height:1.65em; }
   .collage { width:min(100%,65svh); }
   .metric figcaption { font-size: max(.585rem,10.35cqw); }
   .stat { font-size:10.2cqw; }
@@ -211,7 +217,7 @@ h1 { font-size:6.75cqw; line-height:1; font-weight:400; letter-spacing:-.063em; 
   :root { --header:3.6rem; }
   .hero { grid-template-columns:45% 55%; padding-block:1.25rem; }
   .hero-copy { display:block; text-align:left; }
-  h1 { font-size:6.25cqw; }
+  h1 { font-size:7.3cqw; }
   .headline-line { display:block; margin:0 !important; }
   .hero-copy p { font-size:.9rem; margin:.9em 0 1.12em; }
   .action { font-size:.83rem; padding:.86em 1.25em; }
@@ -248,13 +254,24 @@ main:focus { outline:none; }
   text-align: center;
   padding-block: clamp(2.5rem, 6.5svh, 5rem);
 }
-.walkthrough h2 {
+.walkthrough h2, #lineup-title {
   color: #171715;
   font-weight: 400;
   letter-spacing: -.056em;
   font-size: clamp(2.5rem, min(5.3vw, 8svh), 5.35rem);
   line-height: 1.04;
+  text-align: center;
+}
+.walkthrough h2 {
   margin-bottom: clamp(2.75rem, 6.5svh, 4.25rem);
+}
+.app-kicker {
+  display: block;
+  color: #5a5b57;
+  font-size: clamp(1rem, 1.45vw, 1.4rem);
+  line-height: 1.35;
+  letter-spacing: -.022em;
+  margin-bottom: .7em;
 }
 .app-gallery {
   display: grid;
@@ -284,7 +301,8 @@ main:focus { outline:none; }
 }
 @media (max-width: 48rem) {
   .walkthrough { padding-block: 3.25rem 2rem; }
-  .walkthrough h2 { font-size: clamp(2rem, 10.7vw, 3.5rem); margin-bottom: 1.5rem; }
+  .walkthrough h2, #lineup-title { font-size: clamp(2rem, 10.7vw, 3.5rem); }
+  .walkthrough h2 { margin-bottom: 1.5rem; }
   .app-gallery {
     width: 100%;
     grid-template-columns: none;

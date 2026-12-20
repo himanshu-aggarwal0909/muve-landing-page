@@ -84,12 +84,12 @@ export function Header() {
   return (
     <header className="nav">
       <nav ref={menu} aria-label="Products">
-        <button className="browse" type="button" aria-expanded={open} aria-controls="product-panel"
+        <button className="browse" type="button" aria-label="Products" aria-expanded={open} aria-controls="product-panel"
           ref={toggle} onClick={() => setOpen(!open)}>
           <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.65" fill="none" aria-hidden="true">
             <path d="M1 8.5h22" /><path d="M1 15.5h22" />
           </svg>
-          Products
+          <span>Products</span>
         </button>
         <div id="product-panel" hidden={!open}>
           {products.map(product => (
@@ -100,12 +100,14 @@ export function Header() {
               {product.href && <Arrow />}
             </a>
           ))}
+          <a className="entry app-entry" href="#muve-app" onClick={() => setOpen(false)}>MUVE App <Arrow /></a>
         </div>
+        <a href="#muve-app" className="app-link" onClick={() => setOpen(false)}>MUVE App</a>
       </nav>
       <a className="brand" href="#top" aria-label="MUVE home">
         <img src="/launch/assets/muve_wordmark.png" width="412" height="80" alt="MUVE by One Health Balance" />
       </a>
-      <a href="#muve-app" className="app-link">MUVE App</a>
+      <div className="top-actions" data-launch="header" />
     </header>
   )
 }
@@ -156,9 +158,10 @@ export function ProductCarousel() {
   }
 
   return (
-    <section id="products" aria-label="MUVE products" aria-roledescription="carousel"
+    <section id="products" aria-labelledby="lineup-title" aria-roledescription="carousel"
       style={{ "--active": active } as CSSProperties}>
       <div className="lineup">
+        <h2 id="lineup-title">The MUVE lineup.</h2>
         <div className="product-tabs" role="tablist" aria-label="Choose a product">
           {products.map(({ id, name, icon, href }, i) => (
             <button key={id} type="button" role="tab" id={id} aria-controls={id + "-panel"}
@@ -190,11 +193,14 @@ export function ProductCarousel() {
                 <img src={"/launch/assets/" + image} alt={alt} draggable={false} loading="lazy" />
               </figure>
               <div className="product-copy">
-                <h2>{firstLine} <br />{secondLine}</h2>
+                <h3>{firstLine} <br />{secondLine}</h3>
                 <p>{description}</p>
-                <a className="product-link" href={href ?? "#muve-app"}>
-                  {href ? "See how it works" : "Explore the MUVE app"} <Arrow />
-                </a>
+                <div className="product-links">
+                  {href && <div data-launch="sensor" />}
+                  <a className="product-link" href={href ?? "#muve-app"}>
+                    {href ? "See how it works" : "Explore the MUVE app"} <Arrow />
+                  </a>
+                </div>
               </div>
             </div>
           ))}

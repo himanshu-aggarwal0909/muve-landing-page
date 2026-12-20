@@ -1,0 +1,6 @@
+/*
+  Access-Control-Allow-Origin: https://muve.onehealthbalance.com
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'

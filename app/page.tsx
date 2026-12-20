@@ -1,4 +1,5 @@
 import { Header, ProductCarousel } from "./products"
+import Script from "next/script"
 import LiveSet from "./live-set"
 import "./home.css"
 import "./lineup.css"
@@ -15,11 +16,10 @@ function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
         <h1 id="hero-title">
-          <span className="headline-line">Smart Strength</span>{" "}
-          <span className="headline-line">Training,</span>{" "}
-          <span className="headline-line">Connected.</span>
+          <span className="headline-line">Your fitness,</span>{" "}
+          <span className="headline-line">in sync.</span>
         </h1>
-        <p>Smart equipment that tracks<br /> every lift, rep, and set.</p>
+        <p>Smart equipment and one app to plan, train and track your progress.</p>
         <a className="action" href="/smartworkoutsensor/">Explore the sensor
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
             <path d="M2.8 12H21m-7.2-7.2L21 12l-7.2 7.2" />
@@ -63,7 +63,10 @@ function Hero() {
 function AppGallery() {
   return (
     <section className="walkthrough" id="muve-app" aria-labelledby="app-title">
-      <h2 id="app-title">Move with MUVE.</h2>
+      <h2 id="app-title">
+        <span className="app-kicker">One connected app</span>
+        Move with MUVE.
+      </h2>
       <div className="app-gallery" role="group" aria-label="MUVE app screens" tabIndex={0}>
         {screens.map(({ title, image, alt }) => (
           <figure key={image}>
@@ -81,6 +84,7 @@ function AppGallery() {
 export default function Home() {
   return (
     <>
+      <link rel="stylesheet" href="/launch/access.css" />
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
       <main id="main" tabIndex={-1}>
@@ -99,6 +103,7 @@ export default function Home() {
         </div>
         <img className="footer-mark" src="/launch/assets/muve-wordmark.svg" width="235" height="69" alt="MUVE by One Health Balance" loading="lazy" />
       </footer>
+      <Script src="/launch/access.js" strategy="afterInteractive" />
     </>
   )
 }
