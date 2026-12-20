@@ -26,7 +26,7 @@ img { width:100%; height:auto; }
   padding-block:clamp(2rem, 3.4svh, 4rem) clamp(2rem, 4.6svh, 5rem);
 }
 .hero-copy { padding-left:.45cqw; }
-h1 { font-size:7.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em; }
+h1 { font-size:6.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em; }
 .headline-line { display:block; width:max-content; }
 .hero-copy p {
   font-size:clamp(1.02rem,1.78cqw,1.85rem);
@@ -149,7 +149,7 @@ h1 { font-size:7.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
 @media (min-width: 48rem) and (max-aspect-ratio: 5/4) {
   .hero { grid-template-columns: 43% 57%; }
   .collage { width: 100%; }
-  h1 { font-size:7.4cqw; }
+  h1 { font-size:6.4cqw; }
 }
 @media (max-width:47.99rem), (max-aspect-ratio: 1/1) {
   .hero { grid-template-columns: 1fr; align-content:center; justify-items:center; padding-block:4svh; row-gap:4.3svh; }
@@ -171,7 +171,7 @@ h1 { font-size:7.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
 @media (orientation:landscape) and (max-height:35rem) {
   .hero { grid-template-columns:45% 55%; padding-block:1.25rem; }
   .hero-copy { display:block; text-align:left; }
-  h1 { font-size:7.3cqw; }
+  h1 { font-size:6.7cqw; }
   .headline-line { display:block; margin:0 !important; }
   .hero-copy p { font-size:.9rem; margin:.9em 0 1.12em; }
   .action { font-size:.83rem; padding:.86em 1.25em; }

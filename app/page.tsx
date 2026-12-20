@@ -17,8 +17,8 @@ function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
         <h1 id="hero-title">
-          <span className="headline-line">Your fitness,</span>{" "}
-          <span className="headline-line">in sync.</span>
+          <span className="headline-line">Smart fitness.</span>{" "}
+          <span className="headline-line">Made personal.</span>
         </h1>
         <p>Smart equipment and one app to plan, train and track your progress.</p>
         <a className="action" href="/smartworkoutsensor/">Explore the sensor
