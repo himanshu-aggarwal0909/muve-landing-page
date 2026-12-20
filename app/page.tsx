@@ -1,16 +1,9 @@
-import AppHeading from "./app-heading"
+import AppGallery from "./app-gallery"
 import { Header, ProductCarousel } from "./products"
 import Script from "next/script"
 import LiveSet from "./live-set"
 import "./home.css"
 import "./lineup.css"
-
-const screens = [
-  { title: "Live tracking", image: "muve-live-tracking", alt: "Lat pulldown at 40 kg, showing 8 of 12 reps and the speed of each rep." },
-  { title: "Personalized workouts", image: "muve-personalized-workouts", alt: "MUVE weekly plan with Upper Push, Upper Pull, Legs and rest days." },
-  { title: "Workout reports", image: "muve-workout-report", alt: "Workout report with a saved chest press set and individual rep speeds." },
-  { title: "Progress trends", image: "muve-progress-trends", alt: "Weekly training history, volume and muscle balance in MUVE." },
-]
 
 function Hero() {
   return (
@@ -56,24 +49,6 @@ function Hero() {
             </div>
           </figure>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function AppGallery() {
-  return (
-    <section className="walkthrough" id="muve-app" aria-labelledby="app-title">
-      <AppHeading />
-      <div className="app-gallery" role="group" aria-label="MUVE app screens" tabIndex={0}>
-        {screens.map(({ title, image, alt }) => (
-          <figure key={image}>
-            <figcaption>{title}</figcaption>
-            <div className="app-device">
-              <img loading="lazy" src={"/launch/assets/" + image + ".webp"} alt={alt} />
-            </div>
-          </figure>
-        ))}
       </div>
     </section>
   )

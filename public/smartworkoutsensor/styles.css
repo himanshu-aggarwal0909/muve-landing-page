@@ -428,87 +428,6 @@ h1 {
   white-space: nowrap;
 }
 
-.app-showcase {
-  padding-block: clamp(3.5rem, 7.2vw, 6.5rem) clamp(2.6rem, 6vw, 5rem);
-  border-top: 1px solid var(--line);
-}
-
-.app-intro {
-  margin-bottom: clamp(1.9rem, 4vw, 3.8rem);
-  text-align: center;
-}
-
-.app-intro h2 {
-  font-size: clamp(2.9rem, 6.6vw, 5.8rem);
-}
-
-.app-intro p {
-  max-width: 31rem;
-  margin: .75rem auto 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.35vw, 1.18rem);
-  text-wrap: balance;
-}
-
-.app-rail {
-  padding-bottom: 1.5rem;
-}
-
-.app-rail:focus-visible {
-  outline-offset: -2px;
-}
-
-.app-features {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: auto auto;
-  gap: 1.25rem clamp(.85rem, 1.6vw, 1.7rem);
-}
-
-.app-feature {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  justify-items: center;
-  text-align: center;
-}
-
-.app-feature h3 {
-  font-size: clamp(1.12rem, 1.55vw, 1.42rem);
-  font-weight: 600;
-  letter-spacing: -.04em;
-  line-height: 1.14;
-}
-
-.app-feature p {
-  max-width: 24ch;
-  margin: .48rem auto 0;
-  color: var(--muted);
-  font-size: .94rem;
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
-.app-phone {
-  --phone-radius: clamp(1.35rem, 2.35vw, 2.05rem);
-  --phone-rim: .3rem;
-  width: min(100%, 15.2rem);
-  aspect-ratio: .47;
-  padding: var(--phone-rim);
-  border: 1px solid #444;
-  border-radius: var(--phone-radius);
-  background: #232323;
-  box-shadow: 0 .85rem 1.45rem -.7rem #201f1f45;
-}
-
-.app-screen {
-  width: 100%;
-  height: 100%;
-  border-radius: calc(var(--phone-radius) - var(--phone-rim) - 1px);
-  background: #1f2530;
-  object-fit: contain;
-}
-
 .callout {
   padding-bottom: clamp(3.3rem, 7vw, 6.5rem);
 }
@@ -536,33 +455,6 @@ h1 {
   justify-self: start;
   margin-top: 0;
   white-space: nowrap;
-}
-
-@media (max-width: 64rem) {
-  .app-rail {
-    overflow-x: auto;
-    scroll-padding-inline: var(--gutter);
-    scroll-snap-type: x mandatory;
-  }
-
-  .app-features {
-    width: max-content;
-    margin-inline: 0;
-    padding-inline: var(--gutter);
-    grid-template-columns: none;
-    grid-auto-columns: min(72vw, 17rem);
-    grid-auto-flow: column;
-  }
-
-  .app-feature {
-    justify-items: start;
-    scroll-snap-align: start;
-    text-align: left;
-  }
-
-  .app-feature p {
-    margin-inline: 0;
-  }
 }
 
 @media (max-width: 48rem) {
