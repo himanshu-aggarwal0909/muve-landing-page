@@ -57,6 +57,7 @@ function Arrow({ back = false }: { back?: boolean }) {
 }
 
 export function Header({ onSensor = false }: { onSensor?: boolean }) {
+  const homeHref = onSensor ? "/" : "#top"
   const [open, setOpen] = useState(false)
   const menu = useRef<HTMLElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
@@ -85,6 +86,8 @@ export function Header({ onSensor = false }: { onSensor?: boolean }) {
   return (
     <header className="nav">
       <nav ref={menu} aria-label="Main navigation">
+        <a className="home-link" href={homeHref} aria-current={onSensor ? undefined : "page"}
+          onClick={() => setOpen(false)}>Home</a>
         <button className="browse" type="button" aria-label="Products" aria-expanded={open} aria-controls="product-panel"
           ref={toggle} onClick={() => setOpen(!open)}>
           <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.65" fill="none" aria-hidden="true">
@@ -93,6 +96,8 @@ export function Header({ onSensor = false }: { onSensor?: boolean }) {
           <span>Products</span>
         </button>
         <div id="product-panel" hidden={!open}>
+          <a className="entry mobile-entry" href={homeHref} aria-current={onSensor ? undefined : "page"}
+            onClick={() => setOpen(false)}>Home <Arrow /></a>
           {products.map(product => (
             <a key={product.id} className="entry"
               href={onSensor ? (product.id === "sensor" ? "#sensor" : "/#" + product.id) : product.href ?? "#" + product.id}
@@ -104,11 +109,11 @@ export function Header({ onSensor = false }: { onSensor?: boolean }) {
             </a>
           ))}
           {onSensor && <a className="entry" href="#the-lift" onClick={() => setOpen(false)}>Mounting <Arrow /></a>}
-          <a className="entry app-entry" href="#muve-app" onClick={() => setOpen(false)}>MUVE App <Arrow /></a>
+          <a className="entry mobile-entry" href="#muve-app" onClick={() => setOpen(false)}>MUVE App <Arrow /></a>
         </div>
         <a href="#muve-app" className="app-link" onClick={() => setOpen(false)}>MUVE App</a>
       </nav>
-      <a className="brand" href={onSensor ? "/" : "#top"} aria-label="MUVE home">
+      <a className="brand" href={homeHref} aria-label="MUVE home">
         <img src="/launch/assets/muve_wordmark.png" width="412" height="80" alt="MUVE by One Health Balance" />
       </a>
       <div className="top-actions" data-launch="header" />

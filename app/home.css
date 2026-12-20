@@ -219,14 +219,6 @@ main:focus { outline:none; }
 .walkthrough h2 {
   margin-bottom: clamp(2.75rem, 6.5svh, 4.25rem);
 }
-.app-kicker {
-  display: block;
-  color: #5a5b57;
-  font-size: clamp(1rem, 1.45vw, 1.4rem);
-  line-height: 1.35;
-  letter-spacing: -.022em;
-  margin-bottom: .7em;
-}
 .app-gallery {
   display: grid;
   align-items: end;

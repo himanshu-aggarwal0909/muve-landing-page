@@ -1,0 +1,9 @@
+.app-kicker {
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  color: #5a5b57;
+  font-size: clamp(1rem, 1.45vw, 1.4rem);
+  line-height: 1.35;
+  letter-spacing: -.022em;
+  margin-bottom: .7em;
+}

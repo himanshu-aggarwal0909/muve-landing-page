@@ -1,3 +1,4 @@
+import AppHeading from "./app-heading"
 import { Header, ProductCarousel } from "./products"
 import Script from "next/script"
 import LiveSet from "./live-set"
@@ -63,10 +64,7 @@ function Hero() {
 function AppGallery() {
   return (
     <section className="walkthrough" id="muve-app" aria-labelledby="app-title">
-      <h2 id="app-title">
-        <span className="app-kicker">One connected app</span>
-        Move with MUVE.
-      </h2>
+      <AppHeading />
       <div className="app-gallery" role="group" aria-label="MUVE app screens" tabIndex={0}>
         {screens.map(({ title, image, alt }) => (
           <figure key={image}>

@@ -1,3 +1,4 @@
+import AppHeading from "../app-heading"
 import type { Metadata, Viewport } from "next"
 import Script from "next/script"
 import { Header } from "../products"
@@ -106,7 +107,7 @@ export default function SmartWorkoutSensor() {
 
         <section className="app-showcase" id="muve-app" aria-labelledby="app-title">
           <div className="shell app-intro">
-            <h2 id="app-title">Move with MUVE.</h2>
+            <AppHeading />
             <p>From planning your next set to seeing how far you’ve come.</p>
           </div>
           <div className="app-rail" tabIndex={0} role="region" aria-label="MUVE app screenshots">
