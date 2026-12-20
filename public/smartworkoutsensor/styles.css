@@ -168,6 +168,25 @@ h1 {
 
 .cta:hover { border-color: #404040; background: #404040; }
 
+.sensor-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:.7rem 1.35rem;
+  margin-top:1.4rem;
+}
+.sensor-actions .cta { margin:0; }
+.sensor-actions:has([data-launch]:not(:empty)) .cta {
+  background:none;
+  border:0;
+  border-radius:0;
+  padding:0;
+  color:var(--ink);
+  text-decoration:underline;
+  text-underline-offset:.32em;
+}
+
 .hero-art {
   position: relative;
   isolation: isolate;

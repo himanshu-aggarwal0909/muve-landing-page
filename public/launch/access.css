@@ -1,0 +1,87 @@
+/* Both the exported homepage and the standalone sensor page use these actions. */
+[data-launch]:empty { display: none; }
+[data-launch] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .9rem;
+  justify-content: center;
+}
+.launch-button, .waitlist-dialog .launch-button {
+  background: #151513;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 clamp(.94rem, 1.15vw, 1.18rem)/1.25 "DM Sans", sans-serif;
+  letter-spacing: -.015em;
+  border-radius: 3rem;
+  border: 1px solid #151513;
+  min-height: 46px;
+  padding: .91em 1.45em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+[data-launch] a + .launch-button {
+  background: transparent;
+  color: #151513;
+}
+[data-launch=header] .launch-button {
+  font-size: clamp(.88rem, 1.05vw, 1.16rem);
+  padding: .77em 1.32em;
+  min-height: 44px;
+}
+@media (max-width: 40rem) {
+  [data-launch=header] .launch-button {
+    font-size: clamp(.75rem, 3.22vw, .91rem);
+    padding: .8em clamp(.5rem, 2.8vw, .95rem);
+    min-height: 40px;
+  }
+}
+@media (max-width: 23rem) {
+  .nav:has([data-launch]:not(:empty)) { grid-template-columns: auto 1fr auto; }
+  .nav:has([data-launch]:not(:empty)) .brand { justify-self: center; }
+}
+@media (hover:hover) {
+  .launch-button:hover, .waitlist-dialog .launch-button:hover { background: #383936; color: white; }
+}
+html:has(.waitlist-dialog[open]) { overflow: hidden; }
+.waitlist-dialog {
+  box-sizing: border-box;
+  width: min(27rem, 91vw);
+  padding: clamp(1.5rem, 5vw, 2.35rem);
+  background: white;
+  color: #151513;
+  font-family: "DM Sans", sans-serif;
+  box-shadow: 0 16px 64px #0c131d29;
+  border: none;
+  border-radius: 1.55rem;
+  overscroll-behavior: contain;
+}
+.waitlist-dialog::backdrop { background: #11131765; backdrop-filter: blur(5px); }
+.waitlist-dialog .close-waitlist {
+  position:absolute;
+  right: .65rem;
+  top: .65rem;
+  color:#151513;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  background:none;
+  border:0;
+  cursor:pointer;
+  padding:0;
+}
+.waitlist-dialog img { width: 5.75rem; height: auto; }
+.waitlist-dialog h2 {
+  margin: 1.95rem 0 .85rem;
+  font-size: clamp(1.95rem, 7vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+}
+.waitlist-dialog p { font-size:1rem; line-height:1.5; color:#53534f; margin:0; letter-spacing:-.014em; }
+.waitlist-dialog .launch-button { margin-top:1.55rem; width:100%; text-decoration:none; }
+.waitlist-dialog .fallback { margin-top:1rem; font-size:.88rem; text-align:center; overflow-wrap:anywhere; }
+.waitlist-dialog .fallback a { color:#151513; text-decoration:underline; text-underline-offset:.2em; }

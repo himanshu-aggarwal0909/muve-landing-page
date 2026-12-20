@@ -8,13 +8,14 @@
 .lineup {
   width: min(90vw, 118rem);
   margin: auto;
+  padding-top: clamp(2.75rem, 6.5svh, 5rem);
   container-type: inline-size;
 }
 .product-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   position: relative;
-  padding-top: clamp(1rem, 2.2cqw, 3rem);
+  padding-top: clamp(.75rem, 1.3cqw, 1.75rem);
   border-bottom: 1px solid #15151330;
 }
 .product-tabs::after {
@@ -102,7 +103,7 @@
   filter: drop-shadow(.72cqw 1.5cqw 1.25cqw #31251731);
 }
 .product-copy { padding-inline: .75cqw 1cqw; }
-.product-copy h2 {
+.product-copy h3 {
   margin: 0;
   font-size: 5.6cqw;
   line-height: 1.015;
@@ -117,6 +118,12 @@
   letter-spacing: -.02em;
   max-width: 36ch;
   text-wrap: pretty;
+}
+.product-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem clamp(1rem, 1.8cqw, 2rem);
 }
 .product-link {
   display: inline-flex;
@@ -165,7 +172,7 @@
 }
 @media (max-width: 51rem), (max-aspect-ratio: 4/5) {
   .lineup { max-width: 46rem; }
-  .product-tabs { padding-top: 0; }
+  .product-tabs { padding-top: .7rem; }
   .product-tabs button {
     flex-direction: column;
     gap: .55em;
@@ -199,7 +206,8 @@
     filter: drop-shadow(1.5cqw 3.5cqw 2.55cqw #3125172d);
   }
   .product-copy { text-align: center; }
-  .product-copy h2 { font-size: clamp(2.3rem, 11.1cqw, 3.8rem); }
+  .product-copy h3 { font-size: clamp(2.3rem, 11.1cqw, 3.8rem); }
+  .product-links { justify-content: center; }
   .product-copy p {
     font-size: clamp(1rem, 4.68cqw, 1.23rem);
     margin: 1.13em auto .9em;
