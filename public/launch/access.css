@@ -38,10 +38,6 @@
     min-height: 40px;
   }
 }
-@media (max-width: 23rem) {
-  .nav:has([data-launch]:not(:empty)) { grid-template-columns: auto 1fr auto; }
-  .nav:has([data-launch]:not(:empty)) .brand { justify-self: center; }
-}
 @media (hover:hover) {
   .launch-button:hover, .waitlist-dialog .launch-button:hover { background: #383936; color: white; }
 }
