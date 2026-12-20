@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "MUVE | Your fitness, in sync.",
+  title: "MUVE | Smart fitness. Made personal.",
   description:
     "Smart equipment and one app to plan, train and track your progress. Explore the MUVE Smart Workout Sensor, Smart Dumbbells and Smart Gym Tracking.",
   alternates: { canonical: "https://muve.onehealthbalance.com/" },

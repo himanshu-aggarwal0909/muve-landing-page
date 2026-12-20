@@ -1,3 +1,4 @@
+import AppHeading from "./app-heading"
 import { Header, ProductCarousel } from "./products"
 import Script from "next/script"
 import LiveSet from "./live-set"
@@ -16,8 +17,8 @@ function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
         <h1 id="hero-title">
-          <span className="headline-line">Your fitness,</span>{" "}
-          <span className="headline-line">in sync.</span>
+          <span className="headline-line">Smart fitness.</span>{" "}
+          <span className="headline-line">Made personal.</span>
         </h1>
         <p>Smart equipment and one app to plan, train and track your progress.</p>
         <a className="action" href="/smartworkoutsensor/">Explore the sensor
@@ -63,10 +64,7 @@ function Hero() {
 function AppGallery() {
   return (
     <section className="walkthrough" id="muve-app" aria-labelledby="app-title">
-      <h2 id="app-title">
-        <span className="app-kicker">One connected app</span>
-        Move with MUVE.
-      </h2>
+      <AppHeading />
       <div className="app-gallery" role="group" aria-label="MUVE app screens" tabIndex={0}>
         {screens.map(({ title, image, alt }) => (
           <figure key={image}>
@@ -85,6 +83,7 @@ export default function Home() {
   return (
     <>
       <link rel="stylesheet" href="/launch/access.css" />
+      <link rel="stylesheet" href="/launch/footer.css" />
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
       <main id="main" tabIndex={-1}>
@@ -92,7 +91,7 @@ export default function Home() {
         <ProductCarousel />
         <AppGallery />
       </main>
-      <footer className="home-footer">
+      <footer className="muve-footer">
         <div className="footer-top">
           <nav aria-label="Footer navigation">
             <a href="#products">Products</a>

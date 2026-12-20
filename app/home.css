@@ -7,7 +7,6 @@
   background:#fff;
   color:#151513;
   --gutter: 5vw;
-  --header: clamp(4.5rem, 6.6vw, 7.25rem);
 }
 * { box-sizing:border-box; }
 body,h1,h2,p,figure { margin:0; }
@@ -16,42 +15,6 @@ button { background:none; color:inherit; border:none; font:inherit; cursor:point
 img,svg { display:block; }
 img { width:100%; height:auto; }
 :focus-visible { outline:2px solid #267565; outline-offset:4px; }
-.nav {
-  position:relative;
-  z-index:5;
-  display:grid;
-  grid-template-columns:1fr auto 1fr;
-  align-items:center;
-  height:var(--header);
-  margin-inline:var(--gutter);
-  border-bottom:1px solid #19191021;
-  letter-spacing:-.024em;
-  font-size:clamp(.96rem,1.16vw,1.37rem);
-}
-.nav nav, .nav a, .browse { display:flex; align-items:center; gap:.68em; min-height:44px; }
-.nav nav { gap:clamp(1.55rem,2.75vw,3rem); justify-self:start; }
-.browse svg,.app-link svg { width:1.35em; height:1.35em; }
-.browse svg path { transform-origin:center; }
-.browse[aria-expanded="true"] path:first-child { transform:rotate(45deg) translateY(3.5px); }
-.browse[aria-expanded="true"] path:last-child { transform:rotate(-45deg) translateY(-3.5px); }
-.brand { width:clamp(6.55rem,9vw,11rem); }
-.top-actions { justify-self:end; }
-.nav .entry.app-entry { display:none; }
-#product-panel {
-  position:absolute;
-  inset:calc(100% - 4px) auto auto 0;
-  width:min(24rem,90vw);
-  background:white;
-  border:1px solid #12121018;
-  padding:.4em 1.15em;
-  box-shadow:0 17px 42px #27211715;
-  border-radius:1.2em;
-}
-.nav .entry { display:flex; gap:1em; align-items:center; padding-block:1em; }
-.entry+.entry { border-top:1px solid #1b1b1a1c; }
-.entry img { width:3.2em; aspect-ratio:1; object-fit:cover; border-radius:.5em; }
-.entry small { display:block; margin-top:.14em; color:#686763; }
-.entry svg { margin-left:auto; }
 .hero {
   width: min(90vw, 118rem);
   margin-inline:auto;
@@ -63,7 +26,7 @@ img { width:100%; height:auto; }
   padding-block:clamp(2rem, 3.4svh, 4rem) clamp(2rem, 4.6svh, 5rem);
 }
 .hero-copy { padding-left:.45cqw; }
-h1 { font-size:7.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em; }
+h1 { font-size:6.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em; }
 .headline-line { display:block; width:max-content; }
 .hero-copy p {
   font-size:clamp(1.02rem,1.78cqw,1.85rem);
@@ -186,7 +149,7 @@ h1 { font-size:7.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
 @media (min-width: 48rem) and (max-aspect-ratio: 5/4) {
   .hero { grid-template-columns: 43% 57%; }
   .collage { width: 100%; }
-  h1 { font-size:7.4cqw; }
+  h1 { font-size:6.4cqw; }
 }
 @media (max-width:47.99rem), (max-aspect-ratio: 1/1) {
   .hero { grid-template-columns: 1fr; align-content:center; justify-items:center; padding-block:4svh; row-gap:4.3svh; }
@@ -199,14 +162,6 @@ h1 { font-size:7.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
   .collage { width:min(100%,58svh); justify-self:center; }
 }
 @media (max-width: 40rem) {
-  :root { --header:clamp(3.9rem,8svh,5rem); }
-  .nav { font-size:clamp(.85rem,3.5vw,1rem); }
-  .brand { width:clamp(5rem,22vw,6.3rem); }
-  .nav a, .browse { gap:.44em; }
-  .nav .app-link, .browse span { display:none; }
-  .nav .entry.app-entry { display:flex; }
-  .browse { min-width:44px; }
-  .browse svg { width:1.65em; height:1.65em; }
   .collage { width:min(100%,65svh); }
   .metric figcaption { font-size: max(.585rem,10.35cqw); }
   .stat { font-size:10.2cqw; }
@@ -214,10 +169,9 @@ h1 { font-size:7.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
   .stat strong { font-size:24cqw; }
 }
 @media (orientation:landscape) and (max-height:35rem) {
-  :root { --header:3.6rem; }
   .hero { grid-template-columns:45% 55%; padding-block:1.25rem; }
   .hero-copy { display:block; text-align:left; }
-  h1 { font-size:7.3cqw; }
+  h1 { font-size:6.7cqw; }
   .headline-line { display:block; margin:0 !important; }
   .hero-copy p { font-size:.9rem; margin:.9em 0 1.12em; }
   .action { font-size:.83rem; padding:.86em 1.25em; }
@@ -225,7 +179,7 @@ h1 { font-size:7.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
   .metric figcaption { font-size:9cqw; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .action svg, .browse svg path, .entry svg { transition:transform .25s; }
+  .action svg { transition:transform .25s; }
   .action { transition:background .25s; }
   .strip { animation:arrive .75s cubic-bezier(.22,.65,.27,1) both; }
   .second { animation-delay:.075s; }
@@ -234,8 +188,8 @@ h1 { font-size:7.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
 }
 @media (hover:hover) {
   .action:hover { background:#383936; }
-  .action:hover svg, .entry:hover svg { transform:translateX(.23em); }
-  nav a:hover, .app-link:hover, .browse:hover { color:#63635f; }
+  .action:hover svg { transform:translateX(.23em); }
+  .muve-footer nav a:hover { color:#63635f; }
 }
 
 .skip-link {
@@ -264,14 +218,6 @@ main:focus { outline:none; }
 }
 .walkthrough h2 {
   margin-bottom: clamp(2.75rem, 6.5svh, 4.25rem);
-}
-.app-kicker {
-  display: block;
-  color: #5a5b57;
-  font-size: clamp(1rem, 1.45vw, 1.4rem);
-  line-height: 1.35;
-  letter-spacing: -.022em;
-  margin-bottom: .7em;
 }
 .app-gallery {
   display: grid;
@@ -318,29 +264,4 @@ main:focus { outline:none; }
   .app-gallery:focus-visible { outline-offset: -3px; }
   .app-gallery figure { scroll-snap-align: start; }
   .app-gallery figcaption { font-size: 1.15rem; }
-}
-
-.home-footer {
-  overflow:hidden;
-  margin-inline:var(--gutter);
-  border-top:1px solid #19191021;
-}
-.footer-top, .footer-top nav {
-  display:flex;
-  align-items:center;
-  gap:clamp(.8rem, 3vw, 3.25rem);
-  flex-wrap:wrap;
-}
-.footer-top {
-  justify-content:space-between;
-  padding-block:clamp(.75rem, 1.8vw, 2.7rem);
-  font-size:clamp(.83rem, 1.14vw, 1.24rem);
-}
-.footer-top a { padding-block:.8rem; }
-.footer-top a:hover { text-decoration:underline; text-underline-offset:.22em; }
-.footer-mark { width:112%; margin-inline:-6%; }
-@media (max-width:23rem) {
-  .footer-top { gap:.25rem; }
-  .footer-top nav { gap:.8rem; }
-  .footer-top a { font-size:.78rem; }
 }

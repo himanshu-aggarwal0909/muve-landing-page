@@ -62,33 +62,6 @@ a { color: inherit; text-decoration: none; }
   white-space: nowrap;
 }
 
-.site-header { border-bottom: 1px solid var(--line); }
-
-.header-inner {
-  display: flex;
-  min-height: 4.55rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.brand { display: inline-block; }
-.brand img { width: 6.35rem; }
-.header-inner nav { display: flex; gap: clamp(1.2rem, 3.65vw, 3.5rem); }
-
-.header-inner nav a {
-  display: flex;
-  min-height: 2.75rem;
-  align-items: center;
-  font-size: .94rem;
-  white-space: nowrap;
-}
-
-.header-inner nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: .26em;
-}
-
 .hero {
   --base-stage-height: 29rem;
   --stage-height: var(--base-stage-height);
@@ -565,61 +538,6 @@ h1 {
   white-space: nowrap;
 }
 
-.site-footer {
-  background: linear-gradient(to bottom, var(--paper), #f3f4f7);
-}
-
-.footer-layout {
-  display: grid;
-  gap: clamp(1.65rem, 3.9vw, 3.5rem);
-  padding-block: clamp(1rem, 2.8vw, 2.6rem) clamp(2.5rem, 5.6vw, 5rem);
-}
-
-.footer-top,
-.footer-top nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: clamp(.9rem, 2.8vw, 2.5rem);
-}
-
-.footer-top {
-  justify-content: space-between;
-  padding-bottom: .48rem;
-  border-bottom: 1px solid #e3e5e9;
-}
-
-.footer-top a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--muted);
-  font-size: clamp(.86rem, 1.15vw, .94rem);
-}
-
-.footer-top a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: .26em;
-}
-
-.footer-top .footer-back-to-top {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.footer-wordmark {
-  display: block;
-  width: min(100%, 62rem);
-  aspect-ratio: 412 / 53;
-  overflow: hidden;
-}
-
-.footer-wordmark img {
-  width: 100%;
-  max-width: none;
-}
-
 @media (max-width: 64rem) {
   .app-rail {
     overflow-x: auto;
@@ -648,8 +566,6 @@ h1 {
 }
 
 @media (max-width: 48rem) {
-  .header-inner { min-height: 4rem; }
-  .brand img { width: 5.4rem; }
 
   .hero-copy { padding-block: 3.5rem 1rem; }
   .tagline { max-width: 23rem; margin-top: .82rem; }
@@ -678,9 +594,6 @@ h1 {
 
 @media (max-width: 24rem) {
   .hero-copy { padding-top: 3rem; }
-  .header-inner { gap: .5rem; }
-  .header-inner nav { gap: .65rem; }
-  .header-inner nav a { font-size: .86rem; }
   .feature-carousel { --near-offset: 6.17rem; --outer-step: 3.25rem; }
   .feature-option { width: calc(100% - .55rem); }
 }

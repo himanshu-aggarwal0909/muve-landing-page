@@ -1,0 +1,33 @@
+.muve-footer {
+  color:#151513;
+  line-height:1.25;
+  overflow:hidden;
+  margin-inline:5vw;
+  border-top:1px solid #19191021;
+}
+.footer-top, .footer-top nav {
+  display:flex;
+  align-items:center;
+  gap:clamp(.8rem, 3vw, 3.25rem);
+  flex-wrap:wrap;
+}
+.footer-top {
+  justify-content:space-between;
+  padding-block:clamp(.75rem, 1.8vw, 2.7rem);
+  font-size:clamp(.83rem, 1.14vw, 1.24rem);
+}
+.footer-top a { padding-block:.8rem; }
+.footer-top a:hover { text-decoration:underline; text-underline-offset:.22em; }
+/* Compensate for the built-in whitespace around the SVG artwork. */
+.footer-mark {
+  display:block;
+  width:112%;
+  max-width:none;
+  height:auto;
+  margin-inline:-6%;
+}
+@media (max-width:23rem) {
+  .footer-top { gap:.25rem; }
+  .footer-top nav { gap:.8rem; }
+  .footer-top a { font-size:.78rem; }
+}
