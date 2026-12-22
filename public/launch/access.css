@@ -7,7 +7,7 @@
   gap: .9rem;
   justify-content: center;
 }
-.launch-button, .waitlist-dialog .launch-button {
+.launch-button {
   background: #151513;
   color: white;
   display: inline-flex;
@@ -22,10 +22,6 @@
   cursor: pointer;
   white-space: nowrap;
 }
-[data-launch] a + .launch-button {
-  background: transparent;
-  color: #151513;
-}
 [data-launch=header] .launch-button {
   font-size: clamp(.88rem, 1.05vw, 1.16rem);
   padding: .77em 1.32em;
@@ -39,59 +35,15 @@
   }
 }
 @media (hover:hover) {
-  .launch-button:hover, .waitlist-dialog .launch-button:hover { background: #383936; color: white; }
+  .launch-button:hover { background: #383936; color: white; }
 }
-html:has(.waitlist-dialog[open]) { overflow: hidden; }
-.waitlist-dialog {
-  box-sizing: border-box;
-  width: min(27rem, 91vw);
-  padding: clamp(1.5rem, 5vw, 2.35rem);
-  background: white;
-  color: #151513;
-  font-family: "DM Sans", sans-serif;
-  box-shadow: 0 16px 64px #0c131d29;
-  border: none;
-  border-radius: 1.55rem;
-  overscroll-behavior: contain;
+[data-launch] [hidden] { display: none !important; }
+[data-launch] .launch-button:disabled { opacity: .55; cursor: not-allowed; }
+[data-launch=header] .launch-button { gap: .42rem; color: white; text-decoration: none; }
+[data-sensor-stock], .test-label, [data-sensor-message] { font-size: .875rem; font-weight: 500; }
+[data-sensor-stock][data-in-stock=true] { color: #235c48; }
+.test-label { color: #664214; }
+@media (max-width: 50rem) {
+  [data-launch=header] { flex-direction: column-reverse; gap: .1rem; }
+  .test-label { font-size: .69rem; }
 }
-.waitlist-dialog::backdrop { background: #11131765; backdrop-filter: blur(5px); }
-.waitlist-dialog .close-waitlist {
-  position:absolute;
-  right: .65rem;
-  top: .65rem;
-  color:#151513;
-  display:grid;
-  place-items:center;
-  width:44px;
-  height:44px;
-  background:none;
-  border:0;
-  cursor:pointer;
-  padding:0;
-}
-.waitlist-dialog img { width: 5.75rem; height: auto; }
-.waitlist-dialog h2 {
-  margin: 1.95rem 0 .85rem;
-  font-size: clamp(1.95rem, 7vw, 2.6rem);
-  font-weight: 400;
-  letter-spacing: -.055em;
-  line-height: 1.05;
-}
-.waitlist-dialog p { font-size:1rem; line-height:1.5; color:#53534f; margin:0; letter-spacing:-.014em; }
-.waitlist-dialog [hidden] { display:none; }
-.waitlist-dialog label[for] { display:block; margin:1.6rem 0 .48rem; font-size:.9rem; font-weight:600; }
-.waitlist-dialog input[type=email] {
-  width:100%;
-  min-height:3.1rem;
-  border:1px solid #bebfbc;
-  border-radius:.8rem;
-  padding:.75rem 1rem;
-  background:white;
-  color:#151513;
-  font:inherit;
-  font-size:1rem;
-}
-.waitlist-dialog input:focus { border-color:#166456; outline:2px solid #16645633; outline-offset:1px; }
-.waitlist-dialog .waitlist-error:not(:empty) { margin-top:.75rem; color:#a02a28; font-size:.9rem; }
-.waitlist-dialog .launch-button { margin-top:1.15rem; width:100%; }
-.waitlist-dialog .launch-button:disabled { opacity:.65; cursor:progress; }

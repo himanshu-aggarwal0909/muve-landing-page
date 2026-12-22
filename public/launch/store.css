@@ -1,0 +1,35 @@
+.cart-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.cart-nav [data-cart-count]:not([hidden]) {
+  display: inline-grid;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  padding-inline: .2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #edeaf0;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+@media (max-width: 26rem) {
+  .header-inner:has(.cart-nav:not([hidden])) { gap: .35rem; }
+  .header-inner:has(.cart-nav:not([hidden])) .brand img { width: 4.65rem; }
+  .header-inner:has(.cart-nav:not([hidden])) nav { gap: .48rem; }
+  .header-inner:has(.cart-nav:not([hidden])) nav a { font-size: .77rem; }
+}
+
+[data-commerce-feature][hidden] { display: none; }
+
+.cart-footer {
+  display: flex;
+  gap: 1.5rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.25rem;
+  font-size: .9rem;
+}

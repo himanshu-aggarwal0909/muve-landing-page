@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f4">
+  <title>Your Cart | MUVE</title>
+  <link rel="stylesheet" href="/launch/cart.css">
+  <link rel="stylesheet" href="/launch/store.css">
+  <script src="/launch/store.js" defer></script>
+</head>
+<body data-cart-page>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="MUVE home">
+        <img src="/launch/assets/muve_wordmark.png" width="412" height="80" alt="MUVE">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/smartworkoutsensor">The sensor</a>
+        <a class="cart-nav" href="/cart/" data-commerce-feature hidden aria-current="page">Cart <span data-cart-count hidden>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell cart-main" id="main" tabindex="-1">
+    <button class="back-button" type="button" data-back-to-cart hidden><span aria-hidden="true">←</span> Back to cart</button>
+    <div class="cart-heading">
+      <h1 tabindex="-1" data-cart-title>Your cart</h1>
+      <p class="test-note" data-test-note hidden>Razorpay Test Mode<span data-test-instructions hidden> · Use sample details. Shipping and tracking are simulated.</span></p>
+    </div>
+
+    <p class="cart-message" role="status" aria-atomic="true" data-cart-message></p>
+
+    <div class="cart-empty" data-cart-empty hidden>
+      <a class="button" href="/smartworkoutsensor">Explore the sensor</a>
+    </div>
+
+    <div class="cart-layout" data-cart-filled hidden>
+      <div class="cart-detail">
+        <article class="cart-item" aria-labelledby="cart-item-title">
+          <div class="cart-image">
+            <img src="/launch/assets/sensor-cutout.webp" width="1254" height="1254" alt="">
+          </div>
+          <div class="cart-item-details">
+            <h2 id="cart-item-title"><a href="/smartworkoutsensor">Smart Workout Sensor</a></h2>
+            <div class="cart-item-controls">
+              <div class="quantity" role="group" aria-label="Sensor quantity">
+                <button type="button" aria-label="Decrease quantity" data-cart-minus>−</button>
+                <span data-fixed-quantity hidden>Qty</span>
+                <output aria-label="Quantity" data-cart-quantity>1</output>
+                <button type="button" aria-label="Increase quantity" data-cart-plus>+</button>
+              </div>
+              <button class="remove-button" type="button" aria-label="Remove Smart Workout Sensor" data-cart-remove>Remove</button>
+            </div>
+          </div>
+          <p class="unit-price" data-sensor-price>₹3,999</p>
+        </article>
+        <p class="quantity-limit" data-cart-limit hidden>
+          One sensor per test order. <button type="button" data-cart-reduce>Set quantity to 1</button>
+        </p>
+        <form class="test-address" id="test-address" method="post" data-test-address hidden>
+          <fieldset data-test-address-fields>
+            <legend>Delivery details</legend>
+            <div class="address-fields">
+              <label for="recipient-name">Recipient name
+                <input id="recipient-name" name="name" autocomplete="shipping name" maxlength="256" required>
+              </label>
+              <label for="recipient-phone">Mobile number
+                <input id="recipient-phone" name="phone" type="tel" inputmode="tel" autocomplete="shipping tel" maxlength="20" required>
+              </label>
+              <label class="address-street" for="recipient-address">Street address
+                <textarea id="recipient-address" name="address" autocomplete="shipping street-address" rows="2" maxlength="256" required></textarea>
+              </label>
+              <label for="recipient-city">City
+                <input id="recipient-city" name="city" autocomplete="shipping address-level2" maxlength="256" required>
+              </label>
+              <label for="recipient-state">State or union territory
+                <input id="recipient-state" name="state" autocomplete="shipping address-level1" maxlength="256" required>
+              </label>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <aside class="cart-summary" aria-label="Order summary">
+        <dl class="order-totals">
+          <div>
+            <dt>Subtotal</dt>
+            <dd data-cart-subtotal>₹3,999</dd>
+          </div>
+          <div class="order-estimate" hidden>
+            <dt data-shipping-estimate-label>Simulated shipping</dt>
+            <dd data-shipping-estimate></dd>
+          </div>
+          <div class="order-estimate order-total" hidden>
+            <dt>Total</dt>
+            <dd data-total-estimate></dd>
+          </div>
+        </dl>
+        <p class="shipping-note" data-quote-note>Check simulated shipping at checkout.</p>
+        <button class="button checkout-button" type="button" data-delivery-step hidden>Checkout <span aria-hidden="true">→</span></button>
+        <form class="shipping-quote" data-shipping-quote hidden novalidate>
+          <label for="shipping-pin">Delivery PIN code</label>
+          <div class="shipping-fields">
+            <input id="shipping-pin" name="postal_code" type="text" inputmode="numeric" autocomplete="shipping postal-code" placeholder="6-digit PIN" pattern="[1-9][0-9]{5}" aria-describedby="shipping-result" data-shipping-pin required>
+            <button class="button button-secondary" type="submit" data-shipping-submit>Check shipping</button>
+          </div>
+          <p class="shipping-result" id="shipping-result" role="status" aria-atomic="true" data-shipping-message></p>
+        </form>
+        <p class="checkout-note" data-shipping-checkout-note hidden>Online checkout is paused.</p>
+        <div class="test-payment" data-test-payment hidden>
+          <button class="button checkout-button" type="submit" form="test-address" data-test-pay disabled>Continue to test payment</button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="test-receipt" data-test-receipt aria-label="Test order receipt" hidden>
+      <dl class="receipt-details">
+        <div><dt>Order reference</dt><dd data-test-reference></dd></div>
+        <div><dt>Total</dt><dd data-test-total></dd></div>
+        <div><dt>Payment</dt><dd data-test-payment-status></dd></div>
+        <div><dt>Simulated shipping</dt><dd data-test-shipment-status></dd></div>
+        <div hidden><dt>Simulated tracking number</dt><dd data-test-waybill></dd></div>
+      </dl>
+      <div class="receipt-actions">
+        <button class="button button-secondary" type="button" data-test-status>Refresh test order status</button>
+        <button class="button" type="button" data-test-resume hidden>Resume test payment</button>
+        <button class="button" type="button" data-test-new hidden>Start another test order</button>
+      </div>
+    </section>
+
+    <noscript>
+      <p class="cart-message">Enable JavaScript to manage your cart and continue to checkout.</p>
+    </noscript>
+  </main>
+  <footer class="shell cart-footer">
+    <a href="/">MUVE home</a>
+    <a href="mailto:admin@onehealthbalance.com">Contact</a>
+  </footer>
+</body>
+</html>

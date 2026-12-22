@@ -56,6 +56,18 @@ function Arrow({ back = false }: { back?: boolean }) {
   )
 }
 
+export function SensorCheckout() {
+  return (
+    <div data-launch="sensor">
+      <span data-commerce-feature="" data-sensor-stock="" hidden />
+      <button className="launch-button" type="button" data-commerce-feature="" data-buy-sensor="" disabled hidden>
+        Buy now
+      </button>
+      <span role="status" data-sensor-message="" hidden />
+    </div>
+  )
+}
+
 export function Header({ onSensor = false }: { onSensor?: boolean }) {
   const homeHref = onSensor ? "/" : "#top"
   const [open, setOpen] = useState(false)
@@ -116,7 +128,12 @@ export function Header({ onSensor = false }: { onSensor?: boolean }) {
       <a className="brand" href={homeHref} aria-label="MUVE home">
         <img src="/launch/assets/muve_wordmark.png" width="412" height="80" alt="MUVE by One Health Balance" />
       </a>
-      <div className="top-actions" data-launch="header" />
+      <div className="top-actions" data-launch="header">
+        <span className="test-label">Test mode</span>
+        <a className="launch-button" href="/cart/" data-commerce-feature="" hidden>
+          Cart <span data-cart-count="" hidden>0</span>
+        </a>
+      </div>
     </header>
   )
 }
@@ -205,7 +222,7 @@ export function ProductCarousel() {
                 <h3>{firstLine} <br />{secondLine}</h3>
                 <p>{description}</p>
                 <div className="product-links">
-                  {href && <div data-launch="sensor" />}
+                  {href && <SensorCheckout />}
                   <a className="product-link" href={href ?? "#muve-app"}>
                     {href ? "See how it works" : "Explore the MUVE app"} <Arrow />
                   </a>

@@ -32,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body id="top" data-waitlist-proxy={process.env.NETLIFY === "true" ? "/waitlist/" : undefined}>
+      <body id="top">
         {children}
       </body>
     </html>

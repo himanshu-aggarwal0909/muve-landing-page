@@ -1,7 +1,7 @@
 import AppGallery from "../app-gallery"
 import type { Metadata, Viewport } from "next"
 import Script from "next/script"
-import { Header } from "../products"
+import { Header, SensorCheckout } from "../products"
 
 export const metadata: Metadata = {
   title: "Smart Workout Sensor | MUVE",
@@ -27,7 +27,7 @@ export default function SmartWorkoutSensor() {
               <p className="tagline">Your Every Workout Tracked</p>
               <p className="intro">Plan your training, follow your sets live, and see your progress.</p>
               <div className="sensor-actions">
-                <div data-launch="sensor"></div>
+                <SensorCheckout />
                 <a className="cta" href="#the-lift">See how it mounts</a>
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function SmartWorkoutSensor() {
         </div>
         <img className="footer-mark" src="/launch/assets/muve-wordmark.svg" width="235" height="69" alt="MUVE by One Health Balance" loading="lazy" />
       </footer>
-      <Script src="/launch/access.js" strategy="afterInteractive" />
+      <Script src="/launch/store.js" strategy="afterInteractive" />
       <Script src="/smartworkoutsensor/carousel.js" strategy="afterInteractive" />
     </>
   )

@@ -77,7 +77,7 @@ export default function Home() {
         </div>
         <img className="footer-mark" src="/launch/assets/muve-wordmark.svg" width="235" height="69" alt="MUVE by One Health Balance" loading="lazy" />
       </footer>
-      <Script src="/launch/access.js" strategy="afterInteractive" />
+      <Script src="/launch/store.js" strategy="afterInteractive" />
     </>
   )
 }
