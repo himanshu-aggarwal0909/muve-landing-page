@@ -41,3 +41,9 @@ const exportedPages = pages.map((path) => {
 rmSync('out/CNAME', { force: true });
 for (const [path, html] of exportedPages) writeFileSync(path, html);
 writeFileSync('out/_headers', '/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  Referrer-Policy: no-referrer\n');
+
+// Keep the unpublished policy drafts on the previous team-only deploy, outside Git.
+const reviewOrigin = 'https://6b2605cc26127d591f49ff54--lighthearted-pie-5fc91c.netlify.app';
+const drafts = ['about', 'contact', 'pricing', 'policies', 'terms', 'privacy', 'refunds-cancellations', 'shipping'];
+const redirects = drafts.map((page) => `/${page}/  ${reviewOrigin}/${page}/  302`);
+writeFileSync('out/_redirects', redirects.join('\n') + '\n');

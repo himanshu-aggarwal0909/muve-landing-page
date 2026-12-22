@@ -26,10 +26,15 @@
 
 [data-commerce-feature][hidden] { display: none; }
 
-.cart-footer {
+
+.cart-review-footer { border-top: 1px solid var(--line); }
+.store-footer-links {
   display: flex;
-  gap: 1.5rem;
-  border-top: 1px solid var(--line);
-  padding-block: 1.25rem;
+  flex-wrap: wrap;
+  gap: .3rem clamp(.95rem, 2.5vw, 2.15rem);
+  padding-block: .7rem;
+  color: var(--muted, #505050);
   font-size: .9rem;
 }
+.store-footer-links a { display: inline-flex; min-height: 2.5rem; align-items: center; }
+.store-footer-links a:hover { text-decoration: underline; }

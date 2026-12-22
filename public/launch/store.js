@@ -5,7 +5,7 @@
   if (apiOrigin !== 'https://lighthearted-pie-5fc91c.netlify.app' ||
       document.querySelector('meta[name="muve-store-mode"]')?.content !== 'provider-test' ||
       document.querySelector('meta[name="muve-store-transport"]')?.content !== 'netlify-proxy') return;
-  const storagePrefix = 'muve.sensor.provider-test.simulated-shipping.' + apiOrigin;
+  const storagePrefix = 'muve.sensor.staging-master.simulated-shipping.' + apiOrigin;
   const cartKey = storagePrefix + '.cart';
   const testOrderKey = storagePrefix + '.test-order';
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
