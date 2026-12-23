@@ -1,7 +1,6 @@
 import AppGallery from "./app-gallery"
 import { Header, ProductCarousel } from "./products"
 import Script from "next/script"
-import LiveSet from "./live-set"
 import "./home.css"
 import "./lineup.css"
 
@@ -13,7 +12,7 @@ function Hero() {
           <span className="headline-line">Smart fitness.</span>{" "}
           <span className="headline-line">Made personal.</span>
         </h1>
-        <p>Smart equipment and one app to plan, train and track your progress.</p>
+        <p>MUVE’s smart equipment and sensors automatically track your workouts. Follow a hyper-personalized plan, watch your reps update live, and see how your training adds up in the MUVE app.</p>
         <a className="action" href="/smartworkoutsensor/">Explore the sensor
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
             <path d="M2.8 12H21m-7.2-7.2L21 12l-7.2 7.2" />
@@ -22,30 +21,70 @@ function Hero() {
       </div>
       <div className="collage">
         <div className="strip first">
-          <div className="pull photo" aria-hidden="true" />
-          <figure className="pin">
-            <img src="/launch/assets/weight-stack-pin.webp" alt="The Smart Workout Sensor mounted on a weight stack pin." width="1448" height="1086" />
+          <figure className="hero-exercise">
+            {/* Stock footage cover by Anil Sharma, Pexels 36871349. Rep counter is illustrative. */}
+            <img
+              src="/launch/assets/hero/exercise.webp"
+              alt="A lifter using a seated lat pulldown machine with a visible weight stack"
+              width="900"
+              height="1600"
+              fetchPriority="high"
+            />
+            <figcaption className="hero-live" aria-label="Sensor tracking example, 4 of 15 reps">
+              <span className="hero-metric-label">Sensor tracking</span>
+              <span className="hero-live-count"><strong>4</strong><span> / 15 reps</span></span>
+            </figcaption>
+          </figure>
+          <figure className="hero-mount">
+            <img
+              src="/launch/assets/weight-stack-pin.webp"
+              alt="Mounting concept showing the MUVE sensor beside a weight-stack selector pin"
+              width="1448"
+              height="1086"
+            />
+            <span className="hero-mount-pointer" aria-hidden="true" />
+            <figcaption>Mount the sensor</figcaption>
           </figure>
         </div>
         <div className="strip second">
-          <div className="grip photo" aria-hidden="true" />
-          <LiveSet />
-          <figure className="plan">
-            <div className="hand">
-              <img src="/launch/assets/phone.webp" width="800" height="800" alt="" />
-              <div className="display">
-                <img src="/launch/assets/muve-home.webp" width="780" height="1688" alt="The MUVE app showing sets and time under tension during an upper pull workout." />
-              </div>
+          <figure className="hero-device">
+            <img src="/launch/assets/hero/sensor.webp" alt="The graphite MUVE Smart Workout Sensor" width="640" height="508" />
+            <figcaption>MUVE Sensor</figcaption>
+          </figure>
+          <div className="hero-data-card hero-saved-set">
+            <p className="hero-metric-label">Auto-logged set</p>
+            <p className="hero-metric-name">Lat pulldown</p>
+            <div className="hero-metric-pair">
+              <span><strong>4</strong> reps</span>
+              <span><strong>40</strong> kg</span>
             </div>
+          </div>
+          <figure className="hero-plan">
+            <img src="/launch/assets/hero/workout-plan.webp" alt="MUVE training plan displayed on a phone" width="720" height="720" />
+            <figcaption>
+              <span className="hero-metric-label">Personalized plan</span>
+              <span className="hero-metric-name">Upper Pull</span>
+            </figcaption>
           </figure>
         </div>
         <div className="strip third">
-          <div className="rest photo" aria-hidden="true" />
-          <figure className="metric progress">
-            <figcaption>Weekly progress</figcaption>
-            <div className="stat"><strong>4</strong><span>/ 5 workouts</span></div>
-            <div className="chart">
-              <img src="/launch/assets/muve-progress-trends.webp" alt="Six weeks of training consistency in MUVE." width="900" height="1951" />
+          <figure className="hero-data-card hero-rep-speed">
+            <figcaption>
+              <p className="hero-metric-label">Rep speed</p>
+              <p className="hero-metric-name">Chest press</p>
+              <p className="hero-metric-detail">20 kg · 4 reps</p>
+            </figcaption>
+            <div className="hero-speed-chart" role="img" aria-label="Rep speeds in meters per second: 0.50, 0.50, 0.30, 0.50">
+              <span /><span /><span /><span />
+            </div>
+          </figure>
+          <figure className="hero-data-card hero-trends">
+            <figcaption>
+              <p className="hero-metric-label">Training trends</p>
+              <p className="hero-week-total"><strong>4 / 5</strong> workouts</p>
+            </figcaption>
+            <div className="hero-heatmap">
+              <img src="/launch/assets/hero/training-trends.webp" alt="Six weeks of training consistency" width="720" height="696" />
             </div>
           </figure>
         </div>
