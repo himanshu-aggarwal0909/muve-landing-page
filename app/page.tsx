@@ -12,7 +12,10 @@ function Hero() {
           <span className="headline-line">Smart fitness.</span>{" "}
           <span className="headline-line">Made personal.</span>
         </h1>
-        <p>MUVE’s smart equipment and sensors automatically track your workouts. Follow a hyper-personalized plan, watch your reps update live, and see how your training adds up in the MUVE app.</p>
+        <div className="hero-description">
+          <p>MUVE’s smart equipment and sensors automatically track your workouts.</p>
+          <p>Follow a <span>hyper-personalized</span> plan, watch your reps update live, and see how your training adds up in the MUVE app.</p>
+        </div>
         <a className="action" href="/smartworkoutsensor/">Explore the sensor
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
             <path d="M2.8 12H21m-7.2-7.2L21 12l-7.2 7.2" />
