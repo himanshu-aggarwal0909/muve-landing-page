@@ -56,14 +56,17 @@ function Arrow({ back = false }: { back?: boolean }) {
   )
 }
 
-export function SensorCheckout() {
+export function SensorCheckout({ showWhileLoading = false }: { showWhileLoading?: boolean }) {
   return (
     <div data-launch="sensor">
       <span data-commerce-feature="" data-sensor-stock="" hidden />
-      <button className="launch-button" type="button" data-commerce-feature="" data-buy-sensor="" disabled hidden>
+      <button className="launch-button" type="button" data-buy-sensor="" disabled
+        data-commerce-feature={showWhileLoading ? undefined : ""} hidden={!showWhileLoading}>
         Buy now
       </button>
-      <span role="status" data-sensor-message="" hidden />
+      <span role="status" data-sensor-message="" hidden={!showWhileLoading}>
+        {showWhileLoading && "Checking availability…"}
+      </span>
     </div>
   )
 }

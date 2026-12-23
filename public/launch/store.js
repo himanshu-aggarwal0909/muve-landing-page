@@ -5,7 +5,7 @@
   if (apiOrigin !== 'https://lighthearted-pie-5fc91c.netlify.app' ||
       document.querySelector('meta[name="muve-store-mode"]')?.content !== 'provider-test' ||
       document.querySelector('meta[name="muve-store-transport"]')?.content !== 'netlify-proxy') return;
-  const storagePrefix = 'muve.sensor.staging-master.simulated-shipping.' + apiOrigin;
+  const storagePrefix = 'muve.sensor.staging-master.delhivery-test.' + apiOrigin;
   const cartKey = storagePrefix + '.cart';
   const testOrderKey = storagePrefix + '.test-order';
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -19,6 +19,8 @@
     shipment_review: { payment: 'Test payment confirmed', shipment: 'Test shipment needs review' },
   };
   const trackingStatuses = {
+    unavailable: 'Tracking unavailable. Refresh to try again.',
+    carrier_pending: 'Waiting for Delhivery staging. We’ll retry automatically.',
     manifested: 'Shipment created', pending: 'Waiting for pickup', in_transit: 'In transit',
     out_for_delivery: 'Out for delivery', delivered: 'Delivered', returning: 'Returning',
     returned: 'Returned', cancelled: 'Cancelled', exception: 'Shipment issue', unknown: 'Status unavailable',
@@ -93,8 +95,7 @@
   }
 
   function showMessage(text) {
-    const message = select('[data-cart-message]') || select('[data-sensor-message]');
-    if (message) {
+    for (const message of all('[data-cart-message], [data-sensor-message]')) {
       message.hidden = !text;
       message.textContent = text;
     }
@@ -127,7 +128,7 @@
       shippingEstimate.parentElement.hidden = !quote;
       totalEstimate.parentElement.hidden = !quote;
       const label = select('[data-shipping-estimate-label]');
-      if (label) label.textContent = shippingQuote?.testMode ? 'Simulated shipping' : 'Estimated shipping';
+      if (label) label.textContent = shippingQuote?.testMode ? 'Sample shipping fee' : 'Estimated shipping';
       shippingEstimate.textContent = quote ? quote.shipping : '';
       totalEstimate.textContent = quote ? quote.total : '';
     }
@@ -235,7 +236,7 @@
     const response = await fetch(checkoutApi + path, {
       cache: 'no-store',
       credentials: 'same-origin',
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(path === '/offer' ? 12000 : 27000),
       redirect: 'error',
       ...(body ? {
         method: 'POST',
@@ -246,7 +247,7 @@
     if (!response.ok) {
       const error = new Error('The store service could not complete the request.');
       error.status = response.status;
-      if (response.status === 409 || response.status === 422) {
+      if ([409, 422, 503].includes(response.status)) {
         const payload = await response.json().catch(() => null);
         error.code = payload?.error?.code;
       }
@@ -292,7 +293,7 @@
     try {
       const result = await request('/shipping-quote', { postal_code: postalCode, quantity });
       if (!isCurrent()) return;
-      if (result?.currency !== 'inr' || typeof result.serviceable !== 'boolean' ||
+      if (result?.carrier !== 'delhivery-staging' || result.currency !== 'inr' || typeof result.serviceable !== 'boolean' ||
         (result.amount !== null && (!Number.isSafeInteger(result.amount) || result.amount < 0))) {
         throw new Error('Unexpected shipping estimate.');
       }
@@ -308,7 +309,7 @@
         quote.amount = total;
         quote.estimate = { shipping: formatPrice(result.amount), total: formatPrice(total) };
         showShippingMessage(
-          'Simulated shipping is ' + quote.estimate.shipping + '. Estimated test total is ' + quote.estimate.total + '.',
+          'Delhivery staging covers this PIN. The sample fee is ' + quote.estimate.shipping + '. Estimated test total is ' + quote.estimate.total + '.',
           shippingEstimate && totalEstimate ? 'announced' : '',
         );
       }
@@ -318,7 +319,9 @@
       if (error.code === 'SENSOR_SHIPPING_QUANTITY_UNAVAILABLE') {
         message = 'Shipping rates are unavailable for this quantity.';
       } else if (error.status === 503) {
-        message = 'Shipping estimates are temporarily unavailable. Please try again.';
+        message = error.code === 'CARRIER_NOT_CONFIGURED' || error.code === 'CARRIER_AUTH_FAILED'
+          ? 'Delhivery test access is not ready. Test payment is paused.'
+          : 'Delhivery staging is unavailable. Try checking your PIN again shortly.';
       }
       showShippingMessage(message, 'error');
     } finally {
@@ -360,7 +363,7 @@
   }
 
   function acceptTestOrderStatus(result) {
-    if (result?.test_mode !== true || !Object.hasOwn(testStatuses, result.status)) {
+    if (result?.carrier !== 'delhivery-staging' || result.test_mode !== true || !Object.hasOwn(testStatuses, result.status)) {
       throw new Error('Unexpected test order status.');
     }
     testOrderStatus = result;
@@ -381,6 +384,7 @@
 
   async function pollTestOrder() {
     for (let attempt = 0; attempt < 3; attempt += 1) {
+      if (testOrderStatus?.tracking_status === 'carrier_pending') return;
       if (testOrderStatus?.status !== 'preparing_shipment' &&
         !(testOrder.submitted && testOrderStatus?.status === 'awaiting_payment')) return;
       await new Promise((resolve) => setTimeout(resolve, 1400));
@@ -550,7 +554,7 @@
         amount: result.amount,
       };
       save(testOrderKey, testOrder);
-      acceptTestOrderStatus({ status: 'awaiting_payment', test_mode: true });
+      acceptTestOrderStatus({ status: 'awaiting_payment', test_mode: true, carrier: 'delhivery-staging' });
       await showRazorpayCheckout(recipient);
       opened = true;
       showMessage('');
@@ -561,6 +565,9 @@
         try { save(testOrderKey, null); }
         catch { /* The customer can still refresh the displayed rate. */ }
         showMessage('Shipping changed. Check your delivery PIN code again.');
+      } else if (error.code?.startsWith('CARRIER_') || error.code === 'PIN_UNSERVICEABLE') {
+        resetShippingQuote();
+        showMessage('Delhivery could not confirm delivery. Check the PIN again before paying.');
       } else if (error.code === 'CHECKOUT_CONFLICT' && !testOrder?.orderId) {
         testOrder = null;
         try { save(testOrderKey, null); }
@@ -670,7 +677,11 @@
     shippingQuoteEnabled = featureEnabled && offer.shipping_quote_enabled === true;
     razorpayTestEnabled = shippingQuoteEnabled && offer.razorpay_test_enabled === true;
     inStock = offer.in_stock === true;
-    if (!cartPage || testOrder?.orderId) return;
+    if (!cartPage) {
+      showMessage(featureEnabled ? '' : 'Test checkout is unavailable.');
+      return;
+    }
+    if (testOrder?.orderId) return;
     if (location.hash === '#checkout' && razorpayTestEnabled && inStock && readCart().quantity === 1) {
       deliveryOpen = true;
     }

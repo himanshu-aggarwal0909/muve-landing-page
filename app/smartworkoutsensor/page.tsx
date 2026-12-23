@@ -27,7 +27,7 @@ export default function SmartWorkoutSensor() {
               <p className="tagline">Your Every Workout Tracked</p>
               <p className="intro">Plan your training, follow your sets live, and see your progress.</p>
               <div className="sensor-actions">
-                <SensorCheckout />
+                <SensorCheckout showWhileLoading />
                 <a className="cta" href="#the-lift">See how it mounts</a>
               </div>
             </div>
@@ -110,8 +110,8 @@ export default function SmartWorkoutSensor() {
         <section className="callout" id="sensor-callout" aria-labelledby="callout-title">
           <div className="shell">
             <div className="callout-panel">
-              <h2 id="callout-title">See how your training adds up.</h2>
-              <a className="cta" href="mailto:admin@onehealthbalance.com">Contact MUVE</a>
+              <h2 id="callout-title">Get your Smart Workout Sensor.</h2>
+              <SensorCheckout showWhileLoading />
             </div>
           </div>
         </section>

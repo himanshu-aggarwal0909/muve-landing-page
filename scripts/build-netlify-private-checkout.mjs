@@ -15,8 +15,12 @@ if (NETLIFY === 'true') {
 }
 
 const require = createRequire(import.meta.url);
+// Keep function credentials out of Next's client and server bundle generation.
+const buildEnv = { ...process.env };
+delete buildEnv.MUVE_DELHIVERY_STAGE;
+delete buildEnv.MUVE_STAGE_PROXY_SECRET;
 const build = spawnSync(process.execPath, [require.resolve('next/dist/bin/next'), 'build'], {
-  stdio: 'inherit',
+  stdio: 'inherit', env: buildEnv,
 });
 if (build.error) throw build.error;
 if (build.status !== 0) process.exit(build.status ?? 1);

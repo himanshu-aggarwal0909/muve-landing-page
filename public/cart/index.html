@@ -27,7 +27,7 @@
     <button class="back-button" type="button" data-back-to-cart hidden><span aria-hidden="true">←</span> Back to cart</button>
     <div class="cart-heading">
       <h1 tabindex="-1" data-cart-title>Your cart</h1>
-      <p class="test-note" data-test-note hidden>Razorpay Test Mode<span data-test-instructions hidden> · Use sample details. Shipping and tracking are simulated.</span></p>
+      <p class="test-note" data-test-note hidden>Razorpay Test Mode<span data-test-instructions hidden> · Use sample details for Delhivery staging. Only the shipping fee is simulated.</span></p>
     </div>
 
     <p class="cart-message" role="status" aria-atomic="true" data-cart-message></p>
@@ -90,7 +90,7 @@
             <dd data-cart-subtotal>₹3,999</dd>
           </div>
           <div class="order-estimate" hidden>
-            <dt data-shipping-estimate-label>Simulated shipping</dt>
+            <dt data-shipping-estimate-label>Sample shipping fee</dt>
             <dd data-shipping-estimate></dd>
           </div>
           <div class="order-estimate order-total" hidden>
@@ -98,7 +98,7 @@
             <dd data-total-estimate></dd>
           </div>
         </dl>
-        <p class="shipping-note" data-quote-note>Check simulated shipping at checkout.</p>
+        <p class="shipping-note" data-quote-note>Check your PIN at checkout. The ₹85 shipping fee is a sample.</p>
         <button class="button checkout-button" type="button" data-delivery-step hidden>Checkout <span aria-hidden="true">→</span></button>
         <form class="shipping-quote" data-shipping-quote hidden novalidate>
           <label for="shipping-pin">Delivery PIN code</label>
@@ -120,8 +120,8 @@
         <div><dt>Order reference</dt><dd data-test-reference></dd></div>
         <div><dt>Total</dt><dd data-test-total></dd></div>
         <div><dt>Payment</dt><dd data-test-payment-status></dd></div>
-        <div><dt>Simulated shipping</dt><dd data-test-shipment-status></dd></div>
-        <div hidden><dt>Simulated tracking number</dt><dd data-test-waybill></dd></div>
+        <div><dt>Delhivery test shipment</dt><dd data-test-shipment-status></dd></div>
+        <div hidden><dt>Delhivery test waybill</dt><dd data-test-waybill></dd></div>
       </dl>
       <div class="receipt-actions">
         <button class="button button-secondary" type="button" data-test-status>Refresh test order status</button>

@@ -123,42 +123,45 @@ h1 {
   text-wrap: balance;
 }
 
-.cta {
-  display: inline-flex;
-  min-height: 3.02rem;
-  align-items: center;
+.sensor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: center;
-  margin-top: 1.55rem;
-  padding: .66rem 1.14rem;
-  border: 1px solid var(--ink);
-  border-radius: 3rem;
-  color: var(--paper);
-  background: var(--ink);
+  gap: .7rem 1.35rem;
+  margin-top: 1.4rem;
+}
+
+.sensor-actions .cta {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
   font-size: .94rem;
   font-weight: 600;
-  transition: background-color .18s ease, border-color .18s ease;
+  text-decoration: underline;
+  text-underline-offset: .32em;
 }
 
-.cta:hover { border-color: #404040; background: #404040; }
+.sensor-actions .cta:hover { color: var(--muted); }
 
-.sensor-actions {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:center;
-  gap:.7rem 1.35rem;
-  margin-top:1.4rem;
+main [data-launch=sensor] {
+  flex-direction: column;
+  gap: .5rem;
+  width: clamp(9.5rem, 14vw, 11rem);
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
 }
-.sensor-actions .cta { margin:0; }
-.sensor-actions:has([data-launch]:not(:empty)) .cta {
-  background:none;
-  border:0;
-  border-radius:0;
-  padding:0;
-  color:var(--ink);
-  text-decoration:underline;
-  text-underline-offset:.32em;
+
+main [data-buy-sensor] {
+  order: -1;
+  width: 100%;
+  min-height: 3.25rem;
+  font-size: 1.0625rem;
+  padding: .8rem 1rem;
 }
+
+main [data-launch=sensor] .launch-button:disabled { opacity: .75; }
 
 .hero-art {
   position: relative;
@@ -451,18 +454,11 @@ h1 {
   text-wrap: balance;
 }
 
-.callout .cta {
-  justify-self: start;
-  margin-top: 0;
-  white-space: nowrap;
-}
-
 @media (max-width: 48rem) {
 
   .hero-copy { padding-block: 3.5rem 1rem; }
   .tagline { max-width: 23rem; margin-top: .82rem; }
   .intro { margin-top: .74rem; }
-  .cta { margin-top: 1.16rem; }
 
   .hero-art {
     grid-template-columns: minmax(0, .79fr) minmax(0, 1.21fr);
@@ -492,5 +488,4 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cta { transition: none; }
 }
