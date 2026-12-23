@@ -14,7 +14,7 @@
 .footer-top {
   justify-content:space-between;
   padding-block:clamp(.75rem, 1.8vw, 2.7rem);
-  font-size:clamp(.83rem, 1.14vw, 1.24rem);
+  font-size:var(--type-nav);
 }
 .footer-top a { padding-block:.8rem; }
 .footer-top a:hover { text-decoration:underline; text-underline-offset:.22em; }
@@ -29,5 +29,4 @@
 @media (max-width:23rem) {
   .footer-top { gap:.25rem; }
   .footer-top nav { gap:.8rem; }
-  .footer-top a { font-size:.78rem; }
 }

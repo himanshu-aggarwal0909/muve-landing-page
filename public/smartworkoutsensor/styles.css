@@ -1,23 +1,5 @@
-@font-face {
-  font-family: "DM Sans";
-  src: url("/launch/assets/DMSans-Regular.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "DM Sans";
-  src: url("/launch/assets/DMSans-SemiBold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
 :root {
   color-scheme: light;
-  font-family: "DM Sans", system-ui, sans-serif;
-  font-synthesis: none;
   --paper: #fff;
   --ink: #202020;
   --muted: #525252;
@@ -27,7 +9,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.5; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
 main:focus { outline: none; }
 h1, h2, h3, p, figure { margin: 0; }
 img { display: block; height: auto; max-width: 100%; }
@@ -94,32 +76,23 @@ a { color: inherit; text-decoration: none; }
   top: var(--pin-top);
 }
 
-h1, h2 {
-  font-weight: 400;
-  letter-spacing: -.065em;
-  line-height: .99;
-}
-
-h1 {
-  font-size: clamp(1.65rem, 8vw, 7rem);
-  white-space: nowrap;
+/* The product name stays on one line at standard sizes, but can wrap at large text zoom. */
+.hero-copy h1 {
+  font-size: max(1.75rem, min(var(--type-display), 9vw));
 }
 
 .tagline {
   margin-top: 1.12rem;
-  font-size: clamp(1.12rem, 2.1vw, 1.55rem);
-  font-weight: 600;
-  line-height: 1.23;
-  letter-spacing: -.023em;
+  font: var(--font-title);
+  letter-spacing: var(--tracking-title);
   text-wrap: balance;
 }
 
 .intro {
-  max-width: 34rem;
+  max-width: 34em;
   margin-top: .7rem;
   color: var(--muted);
-  font-size: clamp(1.02rem, 1.35vw, 1.15rem);
-  line-height: 1.55;
+  font: var(--font-lead);
   text-wrap: balance;
 }
 
@@ -128,7 +101,7 @@ h1 {
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: center;
-  gap: .7rem 1.35rem;
+  gap: .7rem clamp(.85rem, 3vw, 1.35rem);
   margin-top: 1.4rem;
 }
 
@@ -136,30 +109,12 @@ h1 {
   display: inline-flex;
   min-height: 3.25rem;
   align-items: center;
-  font-size: .94rem;
-  font-weight: 600;
+  font: var(--font-action);
   text-decoration: underline;
   text-underline-offset: .32em;
 }
 
 .sensor-actions .cta:hover { color: var(--muted); }
-
-main [data-launch=sensor] {
-  flex-direction: column;
-  gap: .5rem;
-  width: clamp(9.5rem, 14vw, 11rem);
-  max-width: 100%;
-  text-align: center;
-  text-wrap: balance;
-}
-
-main [data-buy-sensor] {
-  order: -1;
-  width: 100%;
-  min-height: 3.25rem;
-  font-size: 1.0625rem;
-  padding: .8rem 1rem;
-}
 
 main [data-launch=sensor] .launch-button:disabled { opacity: .75; }
 
@@ -239,7 +194,6 @@ main [data-launch=sensor] .launch-button:disabled { opacity: .75; }
   border-radius: clamp(.72rem, 1.7vw, 1.28rem);
   background: linear-gradient(145deg, #ffffffb0, #ffffff48);
   color: var(--muted);
-  font: inherit;
   cursor: pointer;
   text-align: left;
   transform: translate(var(--horizontal-offset), calc(var(--vertical-offset) - 50%)) scale(calc(1 - .038 * var(--feature-depth)));
@@ -294,10 +248,12 @@ main [data-launch=sensor] .launch-button:disabled { opacity: .75; }
 
 .feature-title {
   display: block;
-  font-size: calc(clamp(.93rem, 1.16vw, 1.12rem) + var(--feature-focus) * clamp(.24rem, .57vw, .49rem));
+  /* Interpolate between the interface and title sizes as the selected card expands. */
+  --label-size: var(--type-nav);
+  font-size: calc(var(--label-size) + var(--feature-focus) * (var(--type-title) - var(--label-size)));
   font-weight: 600;
-  line-height: 1.17;
-  letter-spacing: -.025em;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-title);
 }
 
 .feature-visual {
@@ -337,7 +293,7 @@ main [data-launch=sensor] .launch-button:disabled { opacity: .75; }
   bottom: .4rem;
   left: .4rem;
   color: inherit;
-  font-size: .64rem;
+  font-size: var(--type-caption);
   line-height: 1;
 }
 
@@ -353,10 +309,6 @@ main [data-launch=sensor] .launch-button:disabled { opacity: .75; }
 
 .mounting-intro {
   padding-block: clamp(3.5rem, 7.2vw, 6.5rem) clamp(1.65rem, 3.8vw, 3.2rem);
-}
-
-.mounting h2 {
-  font-size: clamp(3.1rem, 7.4vw, 6.4rem);
 }
 
 .mounting-views {
@@ -392,18 +344,10 @@ main [data-launch=sensor] .launch-button:disabled { opacity: .75; }
   padding-top: clamp(1.05rem, 2.15vw, 1.7rem);
 }
 
-.mounting-view h3 {
-  font-size: clamp(1.65rem, 2.7vw, 2.7rem);
-  font-weight: 400;
-  letter-spacing: -.045em;
-  line-height: 1.08;
-}
-
 .mounting-view p {
   max-width: 37ch;
   margin-top: .55rem;
   color: var(--muted);
-  font-size: 1.03rem;
   text-wrap: pretty;
 }
 
@@ -416,18 +360,12 @@ main [data-launch=sensor] .launch-button:disabled { opacity: .75; }
   border-top: 1px solid var(--line);
 }
 
-.mounting-progress h3 {
-  font-size: clamp(1.16rem, 2vw, 1.55rem);
-  font-weight: 600;
-  letter-spacing: -.035em;
-}
-
 .mounting-progress p {
   padding: .32rem .75rem;
   border: 1px solid var(--line);
   border-radius: 1rem;
   color: var(--muted);
-  font-size: .8rem;
+  font-size: var(--type-small);
   white-space: nowrap;
 }
 
@@ -450,8 +388,6 @@ main [data-launch=sensor] .launch-button:disabled { opacity: .75; }
 
 .callout h2 {
   max-width: 16ch;
-  font-size: clamp(2.65rem, 5.5vw, 5.2rem);
-  text-wrap: balance;
 }
 
 @media (max-width: 48rem) {

@@ -2,8 +2,6 @@
   --app-gutter: clamp(1.25rem, 6vw, 5.75rem);
   --app-muted: #525252;
   color: #202020;
-  font-family: "DM Sans", system-ui, sans-serif;
-  line-height: 1.5;
   padding-block: clamp(3.5rem, 7.2vw, 6.5rem) clamp(2.6rem, 6vw, 5rem);
   border-top: 1px solid #e6e6e6;
 }
@@ -21,26 +19,18 @@
 
 .app-kicker {
   display: block;
-  font-family: "DM Sans", sans-serif;
   color: #5a5b57;
-  font-size: clamp(1rem, 1.45vw, 1.4rem);
-  line-height: 1.35;
-  letter-spacing: -.022em;
+  font-size: var(--type-body);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-body);
   margin-bottom: .7em;
-}
-
-.app-intro h2 {
-  font-weight: 400;
-  letter-spacing: -.065em;
-  line-height: .99;
-  font-size: clamp(2.9rem, 6.6vw, 5.8rem);
 }
 
 .app-intro p {
   max-width: 31rem;
   margin: .75rem auto 0;
   color: var(--app-muted);
-  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  font: var(--font-lead);
   text-wrap: balance;
 }
 
@@ -70,18 +60,12 @@
 
 .app-feature h3 {
   margin: 0;
-  font-size: clamp(1.12rem, 1.55vw, 1.42rem);
-  font-weight: 600;
-  letter-spacing: -.04em;
-  line-height: 1.14;
 }
 
 .app-feature p {
   max-width: 24ch;
   margin: .48rem auto 0;
   color: var(--app-muted);
-  font-size: .94rem;
-  line-height: 1.45;
   text-wrap: pretty;
 }
 

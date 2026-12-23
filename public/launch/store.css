@@ -12,7 +12,7 @@
   place-items: center;
   border-radius: 50%;
   background: #edeaf0;
-  font-size: .75rem;
+  font-size: var(--type-caption);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -21,7 +21,6 @@
   .header-inner:has(.cart-nav:not([hidden])) { gap: .35rem; }
   .header-inner:has(.cart-nav:not([hidden])) .brand img { width: 4.65rem; }
   .header-inner:has(.cart-nav:not([hidden])) nav { gap: .48rem; }
-  .header-inner:has(.cart-nav:not([hidden])) nav a { font-size: .77rem; }
 }
 
 [data-commerce-feature][hidden] { display: none; }
@@ -34,7 +33,7 @@
   gap: .3rem clamp(.95rem, 2.5vw, 2.15rem);
   padding-block: .7rem;
   color: var(--muted, #505050);
-  font-size: .9rem;
+  font-size: var(--type-nav);
 }
 .store-footer-links a { display: inline-flex; min-height: 2.5rem; align-items: center; }
 .store-footer-links a:hover { text-decoration: underline; }

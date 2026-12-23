@@ -1,16 +1,12 @@
-@font-face { font-family:"DM Sans"; src:url("/launch/assets/DMSans-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
-@font-face { font-family:"DM Sans"; src:url("/launch/assets/DMSans-SemiBold.ttf") format("truetype"); font-weight:600; font-display:swap; }
 :root {
   color-scheme:light;
-  font-family:"DM Sans",sans-serif;
-  font-synthesis:none;
   background:#fff;
   color:#151513;
 }
 * { box-sizing:border-box; }
 body,h1,h2,p,figure { margin:0; }
 a { color:inherit; text-decoration:none; }
-button { background:none; color:inherit; border:none; font:inherit; cursor:pointer; padding:0; letter-spacing:inherit; }
+button { background:none; color:inherit; border:none; cursor:pointer; padding:0; }
 img,svg { display:block; }
 img { width:100%; height:auto; }
 :focus-visible { outline:2px solid #267565; outline-offset:4px; }
@@ -25,13 +21,12 @@ img { width:100%; height:auto; }
   padding-block:clamp(2rem, 3.4svh, 4rem) clamp(2rem, 4.6svh, 5rem);
 }
 .hero-copy { padding-left:.45cqw; }
-h1 { font-size:6.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em; }
+/* Keep the two headline lines inside the text column alongside the collage. */
+.hero-copy h1 { font-size:min(var(--type-display), 6.55cqw); }
 .headline-line { display:block; width:max-content; }
 .hero-copy p {
-  font-size:clamp(1.02rem,1.78cqw,1.85rem);
-  line-height:1.37;
-  letter-spacing:-.024em;
-  margin:1.4em 0 1.72em;
+  font:var(--font-lead);
+  margin:1.2em 0 1.5em;
   color:#525350;
   max-width:min(34ch, 94%);
   text-wrap:balance;
@@ -43,11 +38,10 @@ h1 { font-size:6.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
   align-items:center;
   gap:1.23em;
   width:fit-content;
-  font-size:clamp(.9rem,1.29cqw,1.4rem);
-  letter-spacing:-.013em;
-  font-weight:600;
+  font:var(--font-action);
   border-radius:6em;
-  padding:1em 1.5em;
+  min-height:3.25rem;
+  padding:.875rem 1.5rem;
 }
 .action svg { width:1.35em; height:1.35em; }
 .collage {
@@ -104,7 +98,7 @@ h1 { font-size:6.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
 }
 .metric figcaption {
   letter-spacing: -.025em;
-  font-size: max(.69rem, 8.2cqw);
+  font-size: clamp(.6875rem, 8.2cqw, var(--type-body));
   line-height: 1.2;
   display: flex;
   align-items: center;
@@ -148,21 +142,20 @@ h1 { font-size:6.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
 @media (min-width: 48rem) and (max-aspect-ratio: 5/4) {
   .hero { grid-template-columns: 43% 57%; }
   .collage { width: 100%; }
-  h1 { font-size:6.4cqw; }
+  .hero-copy h1 { font-size:min(var(--type-display), 6.3cqw); }
 }
 @media (max-width:47.99rem), (max-aspect-ratio: 1/1) {
   .hero { grid-template-columns: 1fr; align-content:center; justify-items:center; padding-block:4svh; row-gap:4.3svh; }
   .hero-copy { display:flex; flex-direction:column; align-items:center; text-align:center; padding:0; }
-  h1 { font-size:min(14cqw,7.55svh); line-height:1; letter-spacing:-.057em; }
+  .hero-copy h1 { font-size:var(--type-display); }
   .headline-line { display:inline; }
   .headline-line:first-child { display:block; margin-inline:auto; }
-  .hero-copy p { font-size:clamp(1rem,4.7cqw,1.4rem); margin:1.1em 0 1.3em; }
-  .action { font-size:clamp(.91rem, 3.95cqw, 1.05rem); padding:.92em 1.5em; }
+  .hero-copy p { margin:1.1em 0 1.3em; }
   .collage { width:min(100%,58svh); justify-self:center; }
 }
 @media (max-width: 40rem) {
   .collage { width:min(100%,65svh); }
-  .metric figcaption { font-size: max(.585rem,10.35cqw); }
+  .metric figcaption { font-size: clamp(.6875rem, 10.35cqw, var(--type-small)); }
   .stat { font-size:10.2cqw; }
   .stat small { font-size:10.5cqw; }
   .stat strong { font-size:24cqw; }
@@ -170,12 +163,12 @@ h1 { font-size:6.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
 @media (orientation:landscape) and (max-height:35rem) {
   .hero { grid-template-columns:45% 55%; padding-block:1.25rem; }
   .hero-copy { display:block; text-align:left; }
-  h1 { font-size:6.7cqw; }
+  .hero-copy h1 { font-size:min(var(--type-display), 6.55cqw); }
   .headline-line { display:block; margin:0 !important; }
-  .hero-copy p { font-size:.9rem; margin:.9em 0 1.12em; }
-  .action { font-size:.83rem; padding:.86em 1.25em; }
+  .hero-copy p { margin:.9em 0 1.12em; }
+  .action { padding-inline:1.15rem; }
   .collage { width:min(100%, 81svh); justify-self:end; }
-  .metric figcaption { font-size:9cqw; }
+  .metric figcaption { font-size:max(.625rem,9cqw); }
 }
 @media (prefers-reduced-motion:no-preference) {
   .action svg { transition:transform .25s; }
@@ -203,15 +196,3 @@ h1 { font-size:6.75cqw; line-height:.99; font-weight:400; letter-spacing:-.063em
 }
 .skip-link:focus { transform:none; }
 main:focus { outline:none; }
-
-#lineup-title {
-  color: #171715;
-  font-weight: 400;
-  letter-spacing: -.056em;
-  font-size: clamp(2.5rem, min(5.3vw, 8svh), 5.35rem);
-  line-height: 1.04;
-  text-align: center;
-}
-@media (max-width: 48rem) {
-  #lineup-title { font-size: clamp(2rem, 10.7vw, 3.5rem); }
-}

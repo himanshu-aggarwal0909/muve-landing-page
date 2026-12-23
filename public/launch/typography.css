@@ -1,0 +1,64 @@
+/* Used by both Next pages and the standalone checkout. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("/launch/assets/DMSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/launch/assets/DMSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --type-display: clamp(2.5rem, 5.85vw, 6.25rem);
+  --type-section: clamp(2.5rem, 5vw, 5rem);
+  --type-product: clamp(2rem, 4.1vw, 4.25rem);
+  --type-title: clamp(1.125rem, 1rem + .4vw, 1.375rem);
+  --type-lead: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+  --type-body: 1rem;
+  --type-small: .875rem;
+  --type-caption: .75rem;
+  --type-nav: var(--type-body);
+  --font-title: 600 var(--type-title)/1.25 var(--font-sans);
+  --font-lead: 400 var(--type-lead)/1.45 var(--font-sans);
+  --font-action: 600 var(--type-body)/1.25 var(--font-sans);
+  --tracking-display: -.05em;
+  --tracking-title: -.025em;
+  --tracking-body: -.012em;
+  font: 400 100%/1.5 var(--font-sans);
+  font-synthesis: none;
+  letter-spacing: var(--tracking-body);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+h1, h2 {
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+h1 { font-size: var(--type-display); }
+h2 { font-size: var(--type-section); }
+h3 {
+  font: var(--font-title);
+  letter-spacing: var(--tracking-title);
+  text-wrap: balance;
+}
+button, input, textarea { font: inherit; letter-spacing: inherit; }
+
+/* The stacked layout has room for a full-width display heading. */
+@media (max-width: 47.99rem) and (min-height: 35.01rem), (max-aspect-ratio: 1/1) {
+  :root {
+    --type-display: clamp(2.5rem, 12.6vw, 4.25rem);
+    --type-section: clamp(1.75rem, 8.5vw, 3.25rem);
+    --type-product: clamp(1.625rem, 7.5vw, 2.5rem);
+  }
+}
+@media (max-width: 47rem) {
+  :root { --type-nav: var(--type-small); }
+}
