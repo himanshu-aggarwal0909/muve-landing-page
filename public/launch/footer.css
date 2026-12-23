@@ -21,7 +21,7 @@
 /* Compensate for the built-in whitespace around the SVG artwork. */
 .footer-mark {
   display:block;
-  opacity:.46;
+  opacity:.38;
   width:112%;
   max-width:none;
   height:auto;
