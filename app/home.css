@@ -77,7 +77,7 @@ h1 { font-size:min(6.5cqw, 4.6rem); line-height:1.06; font-weight:400; letter-sp
   font-variant-numeric: tabular-nums;
 }
 .hero-exercise { aspect-ratio: .81; }
-.hero-mount { aspect-ratio: 1.06; }
+.hero-dumbbells { aspect-ratio: 1.06; }
 .hero-device { aspect-ratio: 1.26; background: #e1dbd3; }
 .hero-saved-set { aspect-ratio: 1.22; }
 .hero-plan { aspect-ratio: 1; }
@@ -128,43 +128,34 @@ h1 { font-size:min(6.5cqw, 4.6rem); line-height:1.06; font-weight:400; letter-sp
 }
 .hero-live-count > span { font-size: .64em; color: #e2e9e9; }
 
-.hero-mount figcaption,
-.hero-device figcaption {
+.hero-dumbbells figcaption {
   position: absolute;
-  font-size: clamp(10px, 7.4cqw, 15px);
+  inset: auto 0 0;
+  display: grid;
+  gap: .25em;
+  padding: 14% 7% 7%;
+  background: linear-gradient(0deg, #191410f0, #191410ad 49%, transparent);
+  color: #fff;
   line-height: 1.1;
 }
-.hero-mount figcaption {
-  bottom: 6%;
-  left: 6%;
-  max-width: 88%;
-  padding: .26em .48em;
-  border: 1px solid #ffffff40;
-  border-radius: .4em;
-  background: #241d18;
-  color: #fff;
-  letter-spacing: -.012em;
-}
-.hero-device figcaption {
-  inset: auto 0 5%;
-  text-align: center;
+.hero-dumbbells-title {
+  font-size: clamp(11px, 8.5cqw, 19px);
   font-weight: 600;
   letter-spacing: -.025em;
 }
-.hero-mount-pointer {
-  position: absolute;
-  inset: 63% auto 15% 27%;
-  width: 1px;
-  background: #fffc;
+.hero-dumbbells-status {
+  font-size: clamp(9px, 5.8cqw, 12px);
+  color: #efe7dd;
+  letter-spacing: -.012em;
 }
-.hero-mount-pointer::before {
-  content: "";
-  display: block;
-  width: 5px;
-  aspect-ratio: 1;
-  transform: translateX(-2px);
-  border-radius: 50%;
-  background: #fff;
+.hero-device figcaption {
+  position: absolute;
+  inset: auto 0 5%;
+  text-align: center;
+  font-size: clamp(10px, 7.4cqw, 15px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.025em;
 }
 
 .hero-data-card {
@@ -274,7 +265,6 @@ h1 { font-size:min(6.5cqw, 4.6rem); line-height:1.06; font-weight:400; letter-sp
 @media (max-width: 40rem) {
   .hero-live { padding: .25rem .35rem; gap: .1rem; }
   .hero-live .hero-metric-label::before { content: none; }
-  .hero-mount figcaption { padding-inline: .34em; }
 }
 @media (max-width: 22rem) {
   .hero-live { right: 4%; gap: 0; padding: .17rem .22rem; }

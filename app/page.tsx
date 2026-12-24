@@ -38,15 +38,17 @@ function Hero() {
               <span className="hero-live-count"><strong>4</strong><span> / 15 reps</span></span>
             </figcaption>
           </figure>
-          <figure className="hero-mount">
+          <figure className="hero-dumbbells">
             <img
-              src="/launch/assets/weight-stack-pin.webp"
-              alt="Mounting concept showing the MUVE sensor beside a weight-stack selector pin"
+              src="/launch/assets/dumbbell-mount-collar.webp"
+              alt="The textured steel grip and collar of a hex dumbbell"
               width="1448"
               height="1086"
             />
-            <span className="hero-mount-pointer" aria-hidden="true" />
-            <figcaption>Mount the sensor</figcaption>
+            <figcaption>
+              <span className="hero-dumbbells-title">Smart Dumbbells</span>
+              <span className="hero-dumbbells-status">Coming soon</span>
+            </figcaption>
           </figure>
         </div>
         <div className="strip second">
